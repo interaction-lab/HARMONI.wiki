@@ -60,8 +60,12 @@ After launching the ROS master, you can also launch the other services. For inst
 $ rlpcservices
 ~~~
 Now everything is setup for testing.
-# Test a package
+## Test a package
+For testing the packages you created or the one provided by the HARMONI team, you can easily do it following the instructions below. You can both test the single package and then test if is correctly integrated with the whole system
+### Test single package
+For testing a single package (a new one, or the HARMONI one) go to the terminal of your container (harmoni_core if you added a package in HARMONI repo or ros_$HARDWARE terminal if you want to test a package of HARMONI-$HARDWARE repo) and run:
+~~~
+$ roslaunch $HARDWARE_$PACKAGE_NAME $HARDWARE_$PACKAGE_NAME_service.launch test:=true
+~~~
 
-##  Test single package
-
-##  Test integration package with HARMONI
+###   Test integration package with HARMONI
