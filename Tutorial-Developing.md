@@ -1,4 +1,4 @@
-# Use HARMONI for developing
+# Use HARMONI
 Open the folder:
 ~~~
 $ cd ~/catkin_ws/src/HARMONI
@@ -16,6 +16,27 @@ Three terminals will be open up:
 2. ros_pc (PC services)
 3. ros_w2l (Words-to-Letter for the speech-to-text detector)
 
+## Developing in HARMONI
+For configuring git in the harmoni_core docker container you should create `.gitconfig` as a file instead of a directory:
+~~~
+$ cd ~
+$ umount ~/.gitconfig
+$ rm -rf .gitconfig
+$ cat .gitconfig
+~~~
+Then press Ctrl-X to exit the file created. Then you can config your github in the container:
+~~~
+$ git config --global user.email "$EMAIL"
+$ git config --global user.name "$NAME"
+~~~
+Now you can start developing.
+### Edit existing package
+
+### Create a new package
+
+
+## Run HARMONI
+ 
 In the harmoni_core terminal run:
 ~~~
 $ roscore
@@ -38,8 +59,8 @@ After launching the ROS master, you can also launch the other services. For inst
 ~~~
 $ rlpcservices
 ~~~
- 
-# Create a package
+Now everything is setup for testing.
+# Test a package
 
 ##  Test single package
 
