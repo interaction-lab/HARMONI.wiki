@@ -31,15 +31,53 @@ $ git config --global user.email "$EMAIL"
 $ git config --global user.name "$NAME"
 ~~~
 Now you can start developing.
+### HARMONI description
+The HARMONI repo includes as many packages as the number of routers, and the number of harmoni services (hardware-independent services). In the first release, they are:
+- Routers:
+  - Actuator
+  - Dialogue
+  - Detector
+  - Sensor
+- Services:
+  - Web
+  - Text-to-Speech
+  - Amazon Lex
+  - Speech-to-Text
+  - Face Detector
+Besides these packages, there are also the common library and messages packages. Finally, the core of the HARMONI is the _harmoni_decision_ package, which contains the only file the user is required to edit if he/she wants to use the HARMONI tool with a customized configuration, or if he/she wants to add a new package: _harmoni_decision/config/configuration.yaml_.
+This file is structured as follows:
+~~~
+$REPO:
+ $PACKAGE_NAME: list($ID)
+~~~
+
+### Package Description
+Every package is structured as follows:
+``` bash
+$NAME
+    |__ config
+       |__ configuration.yaml
+    |__ launch
+       |__ $NAME_service.launch
+    |__ scripts
+        |__ $NAME
+            |__ $NAME_service.py
+            |__ *.py
+    |__ src
+        |__ $NAME
+            |__ *.py
+    |__ CMakeLists.txt
+    |__ package.xml
+    |__ setup.py
+```
+
 ### Edit existing package
 
 ### Create a new package
-Every package is structured as follows:
-``` bash
-|-- src
-    |-- 
-|__ c
-```
+For creating a new package, go to the terminal of the repo where you want to create your package, and run:
+~~~
+catkin create pkg $NAME
+~~~
 ## Run HARMONI
  
 In the harmoni_core terminal run:
@@ -78,6 +116,11 @@ Now everything is setup for testing.
 For testing the packages you created or the one provided by the HARMONI team, you can easily do it following the instructions below. You can both test the single package and then test if is correctly integrated with the whole system
 ### Test single package
 For testing a single package (a new one, or the HARMONI one) go to the terminal of your container (harmoni_core if you added a package in HARMONI repo or ros_$HARDWARE terminal if you want to test a package of HARMONI-$HARDWARE repo) and run:
+1. For HARMONI repo:
+~~~
+$ roslaunch harmoni_$PACKAGE harmoni_$PACKAGE_service.launch test:=true
+~~~
+2. For ros_$HARDWARE:
 ~~~
 $ roslaunch $HARDWARE_$PACKAGE $HARDWARE_$PACKAGE_service.launch test:=true
 ~~~
@@ -85,5 +128,10 @@ For example go to the harmoni_core terminal and command:
 ~~~
 $ roslaunch harmoni_tts tts_service.launch test:=true
 ~~~
+or go to the pc_services terminal and run:
+~~~
+$ roslaunch pc_speaker speaker_service.launch test:=true
+~~~
+
 ###   Test integration package with HARMONI
 TODO
