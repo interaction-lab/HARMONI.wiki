@@ -35,10 +35,11 @@ Now you can start developing.
 
 ### Create a new package
 Every package is structured as follows:
-~~~
+``` bash
 |-- src
     |-- 
-~~~
+|__ c
+```
 ## Run HARMONI
  
 In the harmoni_core terminal run:
