@@ -51,6 +51,11 @@ For setting the parameters of the different packages, the HARMONI team provided 
 #### Harmoni Web
 #### Harmoni Speech-to-Text
 #### Harmoni Amazon Lex
+|Parameters| 	Definition |	Values|
+|user_id |		| |
+|bot_name |		||
+|bot_alias| 		||
+|region_name| 		||
 #### Harmoni Speech-to-Text
 #### Harmoni Face Detector
 
