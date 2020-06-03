@@ -17,20 +17,6 @@ Four terminals (1 for each repository, and 1 for each detector) will be open up:
 3. ros_w2l (Words-to-Letter for the speech-to-text detector)
 4. harmoni_visual_detector (face detector)
 
-## Developing in HARMONI
-For configuring git in the harmoni_core docker container you should create `.gitconfig` as a file instead of a directory:
-~~~
-$ cd ~
-$ umount ~/.gitconfig
-$ rm -rf .gitconfig
-$ cat .gitconfig
-~~~
-Then press Ctrl-X to exit the file created. Then you can config your github in the container:
-~~~
-$ git config --global user.email "$EMAIL"
-$ git config --global user.name "$NAME"
-~~~
-Now you can start developing.
 ### HARMONI description
 The HARMONI repo includes as many packages as the number of routers, and the number of harmoni services (hardware-independent services). In the first release, they are:
 - Routers:
