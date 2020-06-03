@@ -44,6 +44,7 @@ The HARMONI repo includes as many packages as the number of routers, and the num
   - Amazon Lex
   - Speech-to-Text
   - Face Detector
+
 Besides these packages, there are also the common library and messages packages. Finally, the core of the HARMONI is the _harmoni_decision_ package, which contains the only file the user is required to edit if he/she wants to use the HARMONI tool with a customized configuration, or if he/she wants to add a new package: _harmoni_decision/config/configuration.yaml_.
 This file is structured as follows:
 ~~~
@@ -71,13 +72,6 @@ $NAME
     |__ setup.py
 ```
 
-### Edit existing package
-
-### Create a new package
-For creating a new package, go to the terminal of the repo where you want to create your package, and run:
-~~~
-catkin create pkg $NAME
-~~~
 ## Run HARMONI
  
 In the harmoni_core terminal run:
