@@ -8,7 +8,7 @@
  [Usage](Usage)	
 
 # Running a test	
-
+ [Testing](Testing)	
 
 # Contributing
  [Package](Contributing-Package)
