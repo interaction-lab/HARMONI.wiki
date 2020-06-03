@@ -7,7 +7,8 @@
  [Harmoni and Docker](Harmoni-and-Docker)	
 
 # Usage
- [Getting start](Getting-start)	
+ [Getting started](Getting-started)	
+
  [Usage](Usage)	
 
 # Running a test	
