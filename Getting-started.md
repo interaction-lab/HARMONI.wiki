@@ -1,4 +1,4 @@
-# Setup with docker
+# Setup with docker (recommended)
 
 Create a directory:
 ~~~
