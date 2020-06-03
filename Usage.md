@@ -52,3 +52,40 @@ $ rlfacedetect
 ~~~
 Now everything is setup for testing.
 
+## Run Package
+If you want to run a single package, you can directly launch the node from the command line.
+
+### Run a Service
+If it is an HARMONI service (except for detectors), you can run it in the _harmoni_core_ container:
+~~~
+roslaunch harmoni_$PACKAGE $PACKAGE_service.launch
+~~~
+For example:
+~~~
+roslaunch harmoni_tts tts_service.launch
+~~~
+This command allows you to verify if the package is correctly setup. If you want to test it, look at the "Running a test" Section.
+If you want to run a detector, use the same command but in the corresponding container. For example, for the stt package, use the ros_w2l container for running the script.
+If it is an HARMONI-$HARDWARE service (except for detectors), you can run it in the _ros_$HARDWARE_ container:
+~~~
+roslaunch $HARDWARE_$PACKAGE $PACKAGE_service.launch
+~~~
+For example:
+~~~
+roslaunch pc_microphone microphone_service.launch
+~~~
+
+Each launch file provides the user a set of arguments:
+- test: bool (set it to true if you want to run a test, see Section "Running a test")
+- input_test: string (set it according to the data that you want to input to the package)
+- id_test: string (set it as the id you chose for the _configuration.yaml_ file setting in the harmoni_decision)
+
+### Run a Router
+For running a router you can run the following command:
+~~~
+roslaunch harmoni_$ROUTER $ROUTER.launch
+~~~
+For instance:
+~~~
+roslaunch harmoni_detector detector.launch
+~~~
