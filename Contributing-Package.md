@@ -12,7 +12,7 @@ $ git config --global user.email "$EMAIL"
 $ git config --global user.name "$NAME"
 ~~~
 Now you can start developing.
-
+Remember to push your contribution with git commands.
 ### Edit existing package
 
 ### Create a new package
