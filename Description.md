@@ -49,20 +49,74 @@ For setting the parameters of the different packages, the HARMONI team provided 
 ### HARMONI Services
 
 #### Harmoni Web
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|user_id               |            |        |
 #### Harmoni Speech-to-Text
+Note: Run get_w2l_models.sh before attempting to launch this service.
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|model_path               |            |        |
+|w2l_bin              |            |        |
+|subscriber_id             |            |        |
+
 #### Harmoni Amazon Lex
---------------------------------------
-|Parameters| 	Definition |	Values|
---------------------------------------
-|user_id |		| |
-|bot_name |		||
-|bot_alias| 		||
-|region_name| 		||
-#### Harmoni Speech-to-Text
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|user_id               |            |        |
+|bot_name              |            |        |
+|bot_alias             |            |        |
+|region_name           |            |        |
+
+
+#### Harmoni Text-to-Speech
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|region_name               |            |        |
+|voice              |            |        |
+|language             |            |        |
+|outdir           |            |        |
+|wav_header_length| ||
 #### Harmoni Face Detector
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|rate_frame               |            |        |
+|up_sampling              |            |        |
+|subscriber_id             |            |        |
 
 ### PC Services
 #### Pc Microphone
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|chunk_size               |            |        |
+|total_channels              |            |        |
+|audio_format_width             |            |        |
+|audio_rate               |            |        |
+|silence_limit_seconds              |            |        |
+|previous_audio_seconds             |            |        |
+|total_silence_samples               |            |        |
+|silence_threshold              |            |        |
+|device_name             |            |        |
+|loudest_sound_value             |            |        |
+|set_threshold             |            |        |
 #### Pc Camera
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|input_device_index               |            |        |
+|show              |            |        |
+|video_format             |            |        |
+|fps             |            |        |
 #### Pc Face
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|min_duration_viseme               |            |        |
+|speed_viseme              |            |        |
+|timer_interval             |            |        |
+|shell_command             |            |        |
 #### Pc Speaker
+| Parameters           | Definition | Values |
+|----------------------|------------|--------|
+|chunk_size               |            |        |
+|total_channels              |            |        |
+|audio_rate             |            |        |
+|device_name|||
