@@ -11,7 +11,7 @@
 
 
 # Contributing
- [Package](Package)
+ [Package](Contributing Package)
 
 
   
