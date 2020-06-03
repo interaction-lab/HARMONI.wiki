@@ -17,7 +17,7 @@ For example go to the harmoni_core terminal and command:
 ~~~
 $ roslaunch harmoni_tts tts_service.launch test:=true
 ~~~
-or go to the pc_services terminal and run:
+or go to the ros_pc terminal and run:
 ~~~
 $ roslaunch pc_speaker speaker_service.launch test:=true
 ~~~
