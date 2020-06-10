@@ -51,6 +51,10 @@ or launch the face detector in the harmoni_visual_detector terminal
 $ rlfacedetect
 ~~~
 Now everything is setup for testing.
+Once all the packages have been started up, you can run the pattern by running in the harmoni_core:
+~~~
+$ roslaunch harmoni_pattern dialoging_pattern.launch
+~~~
 
 ## Run Package
 If you want to run a single package, you can directly launch the node from the command line.
