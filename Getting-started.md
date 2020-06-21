@@ -1,24 +1,46 @@
 # Setup with docker (recommended)
 
-Create a directory:
+1. Create a directory for Harmoni to live in:
 ~~~
-cd ~
-mkdir catkin_ws && cd catkin_ws
 mkdir src && cd src
 ~~~
 
-Clone the repository:
+2. Clone the repository:
 ~~~
 git clone https://github.com/interaction-lab/HARMONI.git
 cd HARMONI
 ~~~
+
+Note: you will likely also want to clone Harmoni platform specific package here (e.g. HARMONI-PC)
+
+3. Set up AWS account following these steps: 
+
+    Create an Amazon Web Services account. AWS has a 1 year free trial that includes a limited number of Polly usages.
+    Keep this in mind so you do not get charged money at the end of the year.
+
+    Once you've created an account, create an IAM user to access Polly.
+
+      * Give the IAM user access permissions to AWS Polly.
+      * Give the IAM user access keys. Be sure to save the secret key as you only have one chance to look at it.
+      
+    https://docs.aws.amazon.com/cli/latest/userguide/install-linux.html - Use this link to install the AWS CLI on your PC.
     
-In order to run with window forwarding on linux use:
+    Then, in the terminal,
+    ~~~~
+    $ sudo apt-get install awscli
+    $ aws --version
+    $ aws configure
+    # Enter the IAM user access and secret keys here.
+    ~~~~
+    
+4. In order to run with window forwarding on linux use:
 ~~~
 xhost +local:
 ~~~
 
-Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
+Note: For Windows you will need to set up docker with WSL2, and port forwarding using
+
+5. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
 ~~~
 docker-compose -f docker-compose-harmoni-dev.yml up
 ~~~
@@ -57,7 +79,7 @@ docker-compose -f docker-compose-harmoni-dev.yml up
         https://medium.com/@beta_b0t/how-to-setup-ros-with-python-3-44a69ca36674
 
 
-5. Set up AWS account following these steps (or request access to the lab account from a PhD): 
+5. Set up AWS account following these steps: 
 
     Create an Amazon Web Services account. AWS has a 1 year free trial that includes a limited number of Polly usages.
     Keep this in mind so you do not get charged money at the end of the year.
