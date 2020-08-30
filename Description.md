@@ -1,33 +1,18 @@
-## HARMONI description
-The HARMONI repo includes as many packages as the number of routers, and the number of harmoni services (hardware-independent services). In the first release, they are:
-- Routers:
-  - Actuator
-  - Dialogue
-  - Detector
-  - Sensor
-- Services:
-  - Web
-  - Text-to-Speech
-  - Amazon Lex
-  - Speech-to-Text
-  - Face Detector
+## HARMONI Repository
+The HARMONI repository is organized into the following packages, based on the fundamental capabilities needed for human-robot interaction:
+  - harmoni_actuators - _controlling hardware (e.g. motors, screens, speakers)_
+  - harmoni_core
+    - harmoni_common_lib - _defines the Harmoni unit and helper functions_
+    - harmoni_common_msgs - _defines harmoni messages and actions_
+    - harmoni_decision - _highest level controller, can play patterns or individual units_
+    - harmoni_pattern - _middle level decision player, defines sequences or patterns for dialog_
+    - harmoni_recorder - _records interactions (WIP)_
+  - harmoni_detectors - _extracting useful information from sensor signals (e.g. transcriptions, facial locations, etc.)_
+  - harmoni_dialogues - _processing user speech (text) and return robot speech (text)_
+  - harmoni_sensors - _reading physical sensors and publishing sensor streams_
 
-Besides these packages, there are also the common library and messages packages. Finally, the core of the HARMONI is the _harmoni_decision_ package, which contains the only file the user is required to edit if he/she wants to use the HARMONI tool with a customized configuration, or if he/she wants to add a new package: _harmoni_decision/config/configuration.yaml_.
-This file is structured as follows:
-
-~~~
-$REPO:
- $PACKAGE_NAME: list($ID)
-~~~
-In addition, the HARMONI team provided additional hardware-dependent services for the pc in the HARMONI-PC repo. The services available are:
-- Services:
-  - Microphone
-  - Camera
-  - Face
-  - Speaker
-
-## Package Description
-Every package is structured as follows:
+## Harmoni Packages
+Harmoni follows the standard ROS conventions for package structure, as follows:
 ``` bash
 $NAME
     |__ config
@@ -45,78 +30,9 @@ $NAME
     |__ package.xml
     |__ setup.py
 ```
-For setting the parameters of the different packages, the HARMONI team provided a configuration.yaml file, that could be changed according to the user setup requirements. In the following section, we describe the parameter for each package of HARMONI.
-### HARMONI Services
+For setting the parameters of the different packages, the HARMONI team provided a configuration.yaml file, which can be changed according to the user setup requirements.
 
-#### Harmoni Web
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|user_id               |            |        |
-#### Harmoni Speech-to-Text
-Note: Run get_w2l_models.sh before attempting to launch this service.
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|model_path               |            |        |
-|w2l_bin              |            |        |
-|subscriber_id             |            |        |
+## HARMONI Unit
+Nearly everything in HARMONI is a ROS node called a HARMONI unit. The HARMONI unit consists of two classes, a Service Server and a Service Manager, which standardize the interface for a given node as shown [here](https://app.lucidchart.com/publicSegments/view/54f3af32-c7b8-46e3-a594-570f2b19c70f/image.pdf).
 
-#### Harmoni Amazon Lex
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|user_id               |            |        |
-|bot_name              |            |        |
-|bot_alias             |            |        |
-|region_name           |            |        |
-
-
-#### Harmoni Text-to-Speech
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|region_name               |            |        |
-|voice              |            |        |
-|language             |            |        |
-|outdir           |            |        |
-|wav_header_length| ||
-#### Harmoni Face Detector
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|rate_frame               |            |        |
-|up_sampling              |            |        |
-|subscriber_id             |            |        |
-
-### PC Services
-#### Pc Microphone
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|chunk_size               |            |        |
-|total_channels              |            |        |
-|audio_format_width             |            |        |
-|audio_rate               |            |        |
-|silence_limit_seconds              |            |        |
-|previous_audio_seconds             |            |        |
-|total_silence_samples               |            |        |
-|silence_threshold              |            |        |
-|device_name             |            |        |
-|loudest_sound_value             |            |        |
-|set_threshold             |            |        |
-#### Pc Camera
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|input_device_index               |            |        |
-|show              |            |        |
-|video_format             |            |        |
-|fps             |            |        |
-#### Pc Face
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|min_duration_viseme               |            |        |
-|speed_viseme              |            |        |
-|timer_interval             |            |        |
-|shell_command             |            |        |
-#### Pc Speaker
-| Parameters           | Definition | Values |
-|----------------------|------------|--------|
-|chunk_size               |            |        |
-|total_channels              |            |        |
-|audio_rate             |            |        |
-|device_name|||
+The Harmoni Unit standardizes the communication and control interface for each node, allowing other nodes to control a unit with minimal knowledge of the internal workings. 
