@@ -2,7 +2,7 @@
  
  [HARMONI](Home)	
 
- [Description](Description)	
+ [Architecture](Architecture)	
 
  [Harmoni and Docker](Harmoni-and-Docker)	
 
