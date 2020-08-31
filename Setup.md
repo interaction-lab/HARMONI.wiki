@@ -51,4 +51,9 @@ docker-compose -f docker-compose-harmoni-dev.yml up
 
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
 
+We recommend extending the blacklist packages to include:
+~~~
+catkin config --init -DCMAKE_BUILD_TYPE=Release --blacklist rqt_rviz rviz_plugin_tutorials librviz_tutorial turtlesim cv_bridge rqt_image_view turtle_actionlib turtle_tf2 turtle_tf rviz rviz_python_tutorial python_orocos_kdl --install
+~~~
+
 We provide the script installation.sh to set up after ROS is installed.
