@@ -12,18 +12,12 @@ $ git config --global user.email "$EMAIL"
 $ git config --global user.name "$NAME"
 ~~~
 Now you can start developing.
-Remember to push your contribution with git commands.
-
-### Edit existing package
-If you want to edit a package in HARMONI, you can do it in the _harmoni_core_ container. The default path is the HARMONI repo. If you want to start coding the VisualStudio run:
-~~~
-code
-~~~
-Edit the package you want, and then commit your changes. 
-If you want to edit a package in HARMONI-$HARDWARE, you can do it in the _ros_$HARDWARE_ container.
+Remember to push your contribution.
 
 ### Create a new package
-For creating a new package, go to the terminal of the repo where you want to create your package, and run:
+If you are creating a new package, go to the terminal of the repo where you want to create your package, and run:
 ~~~
 catkin create pkg $NAME
 ~~~
+
+Most of the time however, you will be adding a node with complementary capability to an existing package. This node will be a Harmoni Unit and must abide by the conventions of the Harmoni Unit in order to work with the rest of HARMONI. The easiest way to create a new Harmoni Unit is by starting either from copying an existing node and editing it or by starting from the Harmoni Template we provide.
