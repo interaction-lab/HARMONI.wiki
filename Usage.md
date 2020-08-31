@@ -25,26 +25,8 @@ To begin working with ROS, we must start with roscore. The docker containers hav
 $ roscore
 ~~~
 
-> Harmoni is built on a hierarchical structure with four key pillars. They are sensing, detecting, acting, and the special case: dialoging. To separate the implementation of these four activities from high level control, we send information and commands to each of these pillars through what we call 'Routers'. Underneath the routers we implement 'Services' in which the specifics of the four pillars are spelled out (e.g. microphone sensing or face detection).
+We provide a set of alias shortcuts for launching your project quickly and easily. The full list is defined in dockerfiles/config/setup_script.sh. 
 
-We provide a set of alias shortcuts for launching your project quickly and easily. The full list is defined in dockerfiles/config/setup_script.sh. We will show both the alias command and the full definition for clarity.
-
-To start, you may like to launch the harmoni routers and/or services with different commands in the harmoni_core terminal:
-1. If you want to launch both routers and harmoni services:
-~~~
-$ rlharmoni
-alias rlharmoni="roslaunch harmoni_decision launcher.launch service:='harmoni'"
-~~~
-2. If you want to launch routers only:
-~~~
-$ rlrouter
-alias rlrouter="roslaunch harmoni_decision launcher.launch service:=''"
-~~~
-3. If you want to launch harmoni services only:
-~~~
-$ rlharmoniservices
-alias rlharmoniservices="roslaunch harmoni_decision launcher.launch router:=false service:='harmoni'"
-~~~
 
 > In harmoni we seek to provide a single point of truth for the configuration of the routers and services. Rather than generating multiple launch files for each configuration set, we use the python api for roslaunch to dynamically launch files based on the current configuration. We use launcher.launch to start the launcher.py node, which will start up the routers and services listed in the configuration.yaml file.
 
@@ -98,12 +80,3 @@ Each launch file provides the user a set of arguments:
 - input_test: string (set it according to the data that you want to input to the package)
 - id_test: string (set it as the id you chose for the _configuration.yaml_ file setting in the harmoni_decision)
 
-### Run a Router
-For running a router you can run the following command:
-~~~
-roslaunch harmoni_$ROUTER $ROUTER.launch
-~~~
-For instance:
-~~~
-roslaunch harmoni_detector detector.launch
-~~~
