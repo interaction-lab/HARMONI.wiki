@@ -6,8 +6,6 @@ git clone https://github.com/interaction-lab/HARMONI.git
 cd HARMONI
 ~~~
 
-Note: you will likely also want to clone Harmoni platform specific package here (e.g. HARMONI-PC)
-
 2. Set up cloud services/keys (optional):
 
 (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
