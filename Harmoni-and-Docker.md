@@ -1,5 +1,5 @@
 ## What is Docker?
-Docker is a tool for developing and running containers, which are virtual machines that runs in parallel with your OS. There is a that could be said about Docker, but you can read more [here](https://www.docker.com/).
+Docker is a tool for developing and running containers, which are virtual machines that runs in parallel with your OS. There is a lot that could be said about Docker, but you can read more [here](https://www.docker.com/).
 
 ## Why Docker?
 Although Harmoni will work without Docker, Harmoni is intended to be used with Docker to maximize portability and scalability. By using Docker Harmoni is quick and easy to set up on any OS or Hardware which currently supports docker.  We provide pre-built images for development, lightweight images for deployment, and even support for deploying to ARM chipsets.
