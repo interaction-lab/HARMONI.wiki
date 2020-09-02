@@ -13,7 +13,7 @@ $ docker-compose -f docker-compose-harmoni-dev.yml up
 ~~~
 Four terminals (1 for the core, 1 for the platform, and 1 for each detector) will be open up:
 1. harmoni_core (the ROS master)
-2. ros_pc (PC services)
+2. ros_hardware (hardware services)
 3. ros_w2l (Words-to-Letter for the speech-to-text detector)
 4. harmoni_visual_detector (face detector)
 
@@ -33,8 +33,8 @@ We provide a set of alias shortcuts for launching your project quickly and easil
 
 After launching the ROS master, you can also launch the other services. For instance, go to the ros_pc terminal and launch all the pc service with the following command:
 ~~~
-$ rlpcservices
-alias rlpcservices="roslaunch harmoni_decision launcher.launch router:=false service:='pc'"
+$ rlhardwareservices
+alias rlhardwareservices="roslaunch harmoni_decision launcher.launch service:='hardware'"
 ~~~
 After launching the ROS master, you can also launch the other detectors. For instance, go to the w2l terminal and launch speech-to-text detector with the following command:
 ~~~
@@ -47,9 +47,11 @@ $ rlfacedetect
 alias rlfacedetect="roslaunch harmoni_face_detect face_detect_service.launch"
 ~~~
 Now everything is setup for testing.
-Once all the packages have been started up, you can run the pattern by running in the harmoni_core:
+Once all the packages have been started up, you can run the interaction by running in the harmoni_core.
+If you want to run the "multiple-choice" interaction, run:
 ~~~
-$ roslaunch harmoni_pattern dialoging_pattern.launch
+$ rlmultiplechoice
+alias rlmultiplechoice="roslaunch harmoni_decision harmoni_decision.launch test:=true pattern_name:='multiple-choice'"
 ~~~
 
 ## Run Package
@@ -66,9 +68,9 @@ roslaunch harmoni_tts tts_service.launch
 ~~~
 This command allows you to verify if the package is correctly setup. If you want to test it, look at the "Running a test" Section.
 If you want to run a detector, use the same command but in the corresponding container. For example, for the stt package, use the ros_w2l container for running the script.
-If it is an HARMONI-$HARDWARE service (except for detectors), you can run it in the _ros_$HARDWARE_ container:
+If it is an hardware service (except for detectors), you can run it in the _ros_hardware_ container:
 ~~~
-roslaunch $HARDWARE_$PACKAGE $PACKAGE_service.launch
+roslaunch harmoni_$PACKAGE $PACKAGE_service.launch
 ~~~
 For example:
 ~~~
@@ -77,6 +79,17 @@ roslaunch pc_microphone microphone_service.launch
 
 Each launch file provides the user a set of arguments:
 - test: bool (set it to true if you want to run a test, see Section "Running a test")
-- input_test: string (set it according to the data that you want to input to the package)
-- id_test: string (set it as the id you chose for the _configuration.yaml_ file setting in the harmoni_decision)
+- test_input: string (set it according to the data that you want to input to the package)
+- test_id: string (set it as the id you chose for the _configuration.yaml_ file setting in the harmoni_decision)
+
+### Run a behavior pattern
+If you want to run a behavior pattern and test it, in harmoni_core run:
+~~~
+$ roslaunch harmoni_pattern sequential_pattern.launch pattern_name:="$pattern_to_test"
+~~~
+
+For example, if you want to test the multiple_choice pattern run:
+~~~
+$ roslaunch harmoni_pattern sequential_pattern.launch pattern_name:="multiple-choice"
+~~~
 
