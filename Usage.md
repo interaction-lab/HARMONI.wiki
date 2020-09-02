@@ -30,6 +30,38 @@ We provide a set of alias shortcuts for launching your project quickly and easil
 
 > In harmoni we seek to provide a single point of truth for the configuration of the routers and services. Rather than generating multiple launch files for each configuration set, we use the python api for roslaunch to dynamically launch files based on the current configuration. We use launcher.launch to start the launcher.py node, which will start up the routers and services listed in the configuration.yaml file.
 
+Before running the whole interaction, you need to setup the configuration.yaml file in the _harmoni_decision_ package.
+It contains the list of the packages that you want to run and the corrispondent _id_. For example:
+~~~
+harmoni:
+   tts: ["default"]
+hardware:
+   microphone: ["default"]
+~~~
+
+It means that the tts harmoni service will use the _default _configuration which is set in configuration.yaml of each single package (e.g., harmoni_tss/config/configuration.yaml). If you want to add a new configuration, you have to edit both the _id_ of the _harmoni_decision_ package and the configuration file of the service package. For example: 
+- In the harmoni_decision/config/configuration.yaml:
+~~~
+harmoni:
+   tts: ["ita"]
+hardware:
+   microphone: ["default"]
+~~~
+- In the harmoni_tts/config/configuration.yaml:
+~~~
+default_param: 
+    region_name: "us-west-2"
+    language: "en-US"
+    outdir: "/root/harmoni_catkin_ws/src/HARMONI/harmoni_actuators/harmoni_tts/temp_data"
+    wav_header_length: 24
+    voice: "Ivy"
+ita_param:
+    region_name: "eu-west-2"
+    language: "it-IT"
+    outdir: "/root/harmoni_catkin_ws/src/HARMONI/harmoni_actuators/harmoni_tts/temp_data"
+    wav_header_length: 24
+    voice: "Giovanna"
+~~~
 
 After launching the ROS master, you can also launch the other services. For instance, go to the ros_pc terminal and launch all the pc service with the following command:
 ~~~
@@ -46,6 +78,8 @@ or launch the face detector in the harmoni_visual_detector terminal
 $ rlfacedetect
 alias rlfacedetect="roslaunch harmoni_face_detect face_detect_service.launch"
 ~~~
+
+
 Now everything is setup for testing.
 Once all the packages have been started up, you can run the interaction by running in the harmoni_core.
 If you want to run the "multiple-choice" interaction, run:
