@@ -27,6 +27,9 @@ For each package, here the default value provided by the Harmoni team:
 | harmoni_face  |string   |Json format which contains information about the face expression (i.e., visemes and facial AUs)  | "[{'start': 0.075,'time': 2, 'type': 'viseme', 'id': 'POSTALVEOLAR'},{'start': 0.006, 'time': 2,  'type': 'action', 'id': 'happy_face'}]"  |  
 | harmoni_web  |string   |Json format which contains information about div element to display on the WebApp| "{'component_id':'container_1', 'set_content': 'null'}"|  
 | harmoni_speaker  |string   |File path to reproduce | "/root/harmoni_catkin_ws/src/HARMONI/harmoni_actuators/harmoni_tts/temp_data/tts.wav"|  
+| harmoni_stt  | string   | File path to trascribe  |"$(find harmoni_stt)/temp_data/test.wav"  | 
+
+For _harmoni_sensors_, no input value is provided because when you test them (e.g., harmoni_microphone), you only start the service.
 
 
 ### Test integration package with HARMONI
