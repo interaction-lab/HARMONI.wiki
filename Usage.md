@@ -62,8 +62,9 @@ ita_param:
     wav_header_length: 24
     voice: "Giovanna"
 ~~~
+The default harmoni_decision/config/configuration.yaml file is set to run the "multiple-choice" interaction. You can keep the configuration if you want to run it for testing. However, remember to set the configuration parameters of the services according to your platform hardwares or external service.
 
-After launching the ROS master, you can also launch the other services. For instance, go to the ros_pc terminal and launch all the pc service with the following command:
+After launching the ROS master, you can also launch the other services. For instance, go to the ros_hardware terminal and launch all the hardware services with the following command:
 ~~~
 $ rlhardwareservices
 alias rlhardwareservices="roslaunch harmoni_decision launcher.launch service:='hardware'"
