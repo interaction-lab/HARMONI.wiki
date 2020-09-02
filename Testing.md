@@ -20,6 +20,14 @@ $ roslaunch harmoni_speaker speaker_service.launch test:=true
 When you set the arg _test_ to True, the service uses the default _test_input_ value.
 For each package, here the default value provided by the Harmoni team:
 
+| Service  |Type  | Definition  |  Default value |
+|---|---|---|---|
+| harmoni_tts  | string   | Text to synthesize  | My name is HARMONI  | 
+| harmoni_bot  |string   |Input text for dialogue system   | Hey  |  
+| harmoni_face  |string   |Json format which contains information about the face expression (i.e., visemes and facial AUs)  | "[{'start': 0.075,'time': 2, 'type': 'viseme', 'id': 'POSTALVEOLAR'},{'start': 0.006, 'time': 2,  'type': 'action', 'id': 'happy_face'}]"  |  
+| harmoni_web  |string   |Json format which contains information about div element to display on the WebApp| "{'component_id':'container_1', 'set_content': 'null'}"|  
+| harmoni_speaker  |string   |File path to reproduce | "/root/harmoni_catkin_ws/src/HARMONI/harmoni_actuators/harmoni_tts/temp_data/tts.wav"|  
+
 
 ### Test integration package with HARMONI
 
