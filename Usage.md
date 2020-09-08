@@ -1,4 +1,5 @@
 # Use HARMONI
+## Start HARMONI
 Open the folder:
 ~~~
 $ cd ~/catkin_ws/src/HARMONI
@@ -128,3 +129,5 @@ For example, if you want to test the multiple_choice pattern run:
 $ roslaunch harmoni_pattern sequential_pattern.launch pattern_name:="multiple-choice"
 ~~~
 
+## Working with Cordial Face
+We provide an implementation of a face from the [cordial package](https://github.com/ndennler/cordial-public) implemented by the Interaction Lab. Although it is started as one face, we have implemented separate services for the eyes and mouth, allowing them to be controlled independently.
