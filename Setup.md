@@ -47,6 +47,7 @@ To get an API key:
     *Save private-keys.json
 
 Set credentials on HARMONI:
+
     ~~~~
     $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano private-keys.json
