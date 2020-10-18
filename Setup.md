@@ -2,6 +2,10 @@
 
 1. Clone the repository:
 ~~~
+mkdir catkin_ws
+cd catkin_ws
+mkdir src
+cd src
 git clone https://github.com/interaction-lab/HARMONI.git
 cd HARMONI
 ~~~
