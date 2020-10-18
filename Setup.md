@@ -28,11 +28,41 @@ cd HARMONI
     # Enter the IAM user access and secret keys here.
     ~~~~
 
-(If you are planning on using dialogflow or other google services) TBD.
+(If you are planning on using dialogflow or other google services)
+You need to update private-keys.json in ./dockerfiles/config/ with your google credentials.
+When you activate google account API, you can create credentials for connecting HARMONI with your account, following this instraction.
+Get the API key (https://developers.google.com/maps/documentation/maps-static/get-api-key)
+You must have at least one API key associated with your project.
+
+To get an API key:
+
+    *Go to the Google Cloud Platform Console.
+    *Click the project drop-down and select or create the project for which you want to add an API key.
+    *Click the menu button and select APIs & Services > Credentials.
+    *On the Credentials page, click + Create Credentials > API key.
+    *The API key created dialog displays the newly created API key.
+    *Click Close.
+    *The new API key is listed on the Credentials page under API Keys.
+    (Remember to restrict the API key before using it in production.)
+    *Save private-keys.json
+
+Set credentials on HARMONI:
+    ~~~~
+    $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
+    $ nano private-keys.json
+    # Copy and paste the json content generated in the previuos steps.
+    ~~~~
 
 Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
-    
-3. In order to run with window forwarding on linux use:
+
+3. Setup audio:
+    ~~~~
+    $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
+    $ nano asoundrc
+    # Update the hardware and soundcard id.
+    ~~~~
+
+4. In order to run with window forwarding on linux use:
 ~~~
 xhost +local:
 ~~~
@@ -40,7 +70,7 @@ xhost +local:
 Note: For Windows you will need to set up docker with WSL2
 
 
-4. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
+5. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
 ~~~
 docker-compose -f docker-compose-harmoni-dev.yml up
 ~~~
