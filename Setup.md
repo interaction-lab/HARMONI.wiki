@@ -92,9 +92,16 @@
    git clone https://github.com/interaction-lab/HARMONI.git
    cd ../..
    ~~~
+2. install dependencies:
+   ~~~
+   sudo apt-get install ros-<distro>-audio-common
+   ~~~
+
+
 2. Build harmoni:
    ~~~
-   catkin_make -DCATKIN_WHITELIST_PACKAGES="harmoni_core harmoni_common_lib harmoni_common_msgs"
+
+   catkin_make
    ~~~
 
 # TODO
