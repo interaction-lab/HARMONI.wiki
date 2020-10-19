@@ -17,8 +17,7 @@
 
 3. Build harmoni:
    ~~~
-
-   catkin_make
+   catkin build
    ~~~
 
 # Setup with Docker (Recommended)
