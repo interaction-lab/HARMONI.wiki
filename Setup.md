@@ -1,5 +1,7 @@
 # Setup harmoni_core without docker
 
+Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
+
 1. Clone the repository:
    ~~~
    mkdir catkin_ws
@@ -15,9 +17,10 @@
    ~~~
 
 
-3. Build harmoni:
+3. Build harmoni core packages:
    ~~~
-   catkin build
+   catkin build harmoni_common_lib harmoni_common_msgs harmoni_decision harmoni_pattern harmoni_recorder
+
    ~~~
 
 # Setup with Docker (Recommended)
