@@ -1,5 +1,32 @@
 # Use HARMONI
-## Start HARMONI
+## Single container
+### Start HARMONI with single container
+Open the folder:
+~~~
+$ cd ~/catkin_ws/src/HARMONI
+~~~
+In order to run with window forwarding on linux use:
+~~~
+$ xhost +local:
+~~~
+ Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
+~~~
+$ docker-compose -f docker-compose-full.yml up
+~~~
+Open another terminal and run
+~~~
+$ docker exec -it harmoni_full bash
+~~~
+### Run HARMONI with single container
+To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the harmoni_core terminal run:
+~~~
+$ roscore
+~~~
+
+
+
+## Multiple containers
+### Start HARMONI with multiple containers
 Open the folder:
 ~~~
 $ cd ~/catkin_ws/src/HARMONI
@@ -19,7 +46,7 @@ Four terminals (1 for the core, 1 for the platform, and 1 for each detector) wil
 4. harmoni_visual_detector (face detector)
 
 
-## Run HARMONI
+### Run HARMONI with multiple containers
  
 To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the harmoni_core terminal run:
 ~~~
