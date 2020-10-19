@@ -32,10 +32,13 @@ $ rlharmoniservices
 $ export DISPLAY=:0
 $ rlhardwareservices
 ~~~
+Open the following links in two tabs of the browser:
+* http://172.18.3.4:8081
+* http://172.18.3.4:8082
 
+If it successfully works, a face will be display in one tab, and a green screen in another one.
 4. In the forth terminal run:
 ~~~
-$ export DISPLAY=:0
 $ rldemo
 ~~~
 
