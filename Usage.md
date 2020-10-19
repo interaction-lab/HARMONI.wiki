@@ -32,15 +32,15 @@ $ rlharmoniservices
 $ export DISPLAY=:0
 $ rlhardwareservices
 ~~~
-Open the following links in two tabs of the browser:
+Open the following links in the browser:
 * http://172.18.3.4:8081
-* http://172.18.3.4:8082
 
-If it successfully works, a face will be display in one tab, and a green screen in another one.
+If it successfully works, a face will be display in the screen.
 4. In the forth terminal run:
 ~~~
 $ rldemo
 ~~~
+You should listen to the robot greeting you ( you will see the lip-sync in the face browser).
 
 ## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
