@@ -1,3 +1,26 @@
+# Setup harmoni_core without docker
+
+1. Clone the repository:
+   ~~~
+   mkdir catkin_ws
+   cd catkin_ws
+   mkdir src
+   cd src
+   git clone https://github.com/interaction-lab/HARMONI.git
+   cd ../..
+   ~~~
+2. install dependencies:
+   ~~~
+   sudo apt-get install ros-$ROS_DISTRO-audio-common
+   ~~~
+
+
+3. Build harmoni:
+   ~~~
+
+   catkin_make
+   ~~~
+
 # Setup with Docker (Recommended)
 
 1. Clone the repository:
@@ -81,28 +104,7 @@
    ~~~ 
    If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
 
-# Setup harmoni_core without docker
 
-1. Clone the repository:
-   ~~~
-   mkdir catkin_ws
-   cd catkin_ws
-   mkdir src
-   cd src
-   git clone https://github.com/interaction-lab/HARMONI.git
-   cd ../..
-   ~~~
-2. install dependencies:
-   ~~~
-   sudo apt-get install ros-$ROS_DISTRO-audio-common
-   ~~~
-
-
-2. Build harmoni:
-   ~~~
-
-   catkin_make
-   ~~~
 
 # TODO
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
