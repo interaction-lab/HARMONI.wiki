@@ -1,4 +1,3 @@
-# Use HARMONI
 ## Run HARMONI full container
 ### Start HARMONI with full container
 1. Open the folder:
