@@ -29,6 +29,13 @@ $ rlharmoniservices
 ~~~
 3. In the third terminal run:
 ~~~
+$ export DISPLAY=:0
+$ rlhardwareservices
+~~~
+
+4. In the forth terminal run:
+~~~
+$ export DISPLAY=:0
 $ rldemo
 ~~~
 
