@@ -1,18 +1,18 @@
 # Setup with Docker (Recommended)
 
 1. Clone the repository:
-~~~
-mkdir catkin_ws
-cd catkin_ws
-mkdir src
-cd src
-git clone https://github.com/interaction-lab/HARMONI.git
-cd HARMONI
-~~~
+   ~~~
+   mkdir catkin_ws
+   cd catkin_ws
+   mkdir src
+   cd src
+   git clone https://github.com/interaction-lab/HARMONI.git
+   cd HARMONI
+   ~~~
 
 2. Set up cloud services/keys (optional):
 
-(If you are planning to use Lex or Polly) Set up AWS account following these steps: 
+    (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
 
     Create an Amazon Web Services account. AWS has a 1 year free trial that includes a limited number of Polly usages.
     Keep this in mind so you do not get charged money at the end of the year.
@@ -32,13 +32,13 @@ cd HARMONI
     # Enter the IAM user access and secret keys here.
     ~~~~
 
-(If you are planning on using dialogflow or other google services)
-You need to update private-keys.json in ./dockerfiles/config/ with your google credentials.
-When you activate google account API, you can create credentials for connecting HARMONI with your account, following this instraction.
-Get the API key (https://developers.google.com/maps/documentation/maps-static/get-api-key)
-You must have at least one API key associated with your project.
+    (If you are planning on using dialogflow or other google services)   
+    You need to update private-keys.json in ./dockerfiles/config/ with your google credentials.
+    When you activate google account API, you can create credentials for connecting HARMONI with your account, following this instraction.
+    Get the API key (https://developers.google.com/maps/documentation/maps-static/get-api-key)
+    You must have at least one API key associated with your project.
 
-To get an API key:
+    To get an API key:
 
     *Go to the Google Cloud Platform Console.
     *Click the project drop-down and select or create the project for which you want to add an API key.
@@ -50,7 +50,7 @@ To get an API key:
     (Remember to restrict the API key before using it in production.)
     *Save private-keys.json
 
-Set credentials on HARMONI:
+    Set credentials on HARMONI:
 
     ~~~~
     $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
@@ -58,7 +58,7 @@ Set credentials on HARMONI:
     # Copy and paste the json content generated in the previuos steps.
     ~~~~
 
-Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
+    Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
 3. Setup audio:
     ~~~~
@@ -68,17 +68,17 @@ Note: Secret keys and configurations are done locally and mounted to images thro
     ~~~~
 
 4. In order to run with window forwarding on linux use:
-~~~
-xhost +local:
-~~~
+   ~~~
+   xhost +local:
+   ~~~
 
-Note: For Windows you will need to set up docker with WSL2
+   Note: For Windows you will need to set up docker with WSL2
 
 
 5. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
-~~~
-docker-compose -f docker-compose-harmoni-dev.yml up
-~~~
+   ~~~
+   docker-compose -f docker-compose-full.yml up
+   ~~~
 
 # Setup without docker
 
