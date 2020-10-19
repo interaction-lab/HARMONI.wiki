@@ -90,11 +90,11 @@
    mkdir src
    cd src
    git clone https://github.com/interaction-lab/HARMONI.git
-   cd HARMONI
+   cd ../..
    ~~~
 2. Build harmoni:
    ~~~
-   catkin build
+   catkin_make -DCATKIN_WHITELIST_PACKAGES="harmoni_core harmoni_common_lib harmoni_common_msgs"
    ~~~
 
 # TODO
