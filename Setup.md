@@ -81,8 +81,23 @@
    ~~~ 
    If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
 
-# Setup without docker
+# Setup harmoni_core without docker
 
+1. Clone the repository:
+   ~~~
+   mkdir catkin_ws
+   cd catkin_ws
+   mkdir src
+   cd src
+   git clone https://github.com/interaction-lab/HARMONI.git
+   cd HARMONI
+   ~~~
+2. Build harmoni:
+   ~~~
+   catkin build
+   ~~~
+
+# TODO
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
 
 We recommend extending the blacklist packages to include:
