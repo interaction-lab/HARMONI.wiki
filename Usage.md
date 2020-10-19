@@ -36,11 +36,14 @@ Open the following links in the browser:
 * http://172.18.3.4:8081
 
 If it successfully works, a face will be display in the screen.
-4. In the forth terminal run:
+4.  Reorganize the window in order to see face, and the simulator like this
+![alt text](https://github.com/interaction-lab/HARMONI/blob/develop/screen_demo.png)
+
+In the forth terminal run:
 ~~~
 $ rldemo
 ~~~
-You should listen to the robot greeting you ( you will see the lip-sync in the face browser).
+You should listen to the robot greeting you (you will see the lip-sync in the face browser).
 
 ## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
