@@ -80,6 +80,11 @@
    docker-compose -f docker-compose-full.yml up
    ~~~
 
+6. Open a new terminal to access the container and run:
+   ~~~
+   docker exec -it harmoni_full bash
+   ~~~
+
 # Setup without docker
 
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
