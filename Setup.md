@@ -3,25 +3,22 @@
 Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
 
 1. Clone the repository:
-   ~~~
-   mkdir catkin_ws
-   cd catkin_ws
-   mkdir src
-   cd src
+   ```bash
+   mkdir -p catkin_ws/src
+   cd catkin_ws/src
    git clone https://github.com/interaction-lab/HARMONI.git
-   cd ../..
-   ~~~
+   cd ..
+   ```
 2. install dependencies:
-   ~~~
+   ```bash
    sudo apt-get install ros-$ROS_DISTRO-audio-common
-   ~~~
+   ```
 
 
 3. Build harmoni core packages:
-   ~~~
+   ```bash
    catkin build harmoni_common_lib harmoni_common_msgs harmoni_decision harmoni_pattern harmoni_recorder
-
-   ~~~
+   ```
 
 # Setup with Docker (Recommended)
 
