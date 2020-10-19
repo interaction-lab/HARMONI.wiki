@@ -37,7 +37,7 @@ Open the following links in the browser:
 
 If it successfully works, a face will be display in the screen.
 4.  Reorganize the window in order to see face, and the simulator like this
-![alt text](https://github.com/interaction-lab/HARMONI/blob/develop/screen_demo.png)
+![screen](https://github.com/interaction-lab/HARMONI/blob/develop/screen_demo.png)
 
 In the forth terminal run:
 ~~~
