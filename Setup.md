@@ -94,7 +94,7 @@
    ~~~
 2. install dependencies:
    ~~~
-   sudo apt-get install ros-<distro>-audio-common
+   sudo apt-get install ros-$ROS_DISTRO-audio-common
    ~~~
 
 
