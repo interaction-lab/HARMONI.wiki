@@ -11,7 +11,7 @@
 
  [Usage](Usage)	
 
- [Compose an Interaction](Compose an Interaction)	
+ [Compose an Interaction](Compose-an-Interaction)	
 
 # Running a test	
  [Testing](Testing)	
