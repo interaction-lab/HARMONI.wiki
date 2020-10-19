@@ -62,15 +62,15 @@
 
     To get an API key:
 
-    *Go to the Google Cloud Platform Console.
-    *Click the project drop-down and select or create the project for which you want to add an API key.
-    *Click the menu button and select APIs & Services > Credentials.
-    *On the Credentials page, click + Create Credentials > API key.
-    *The API key created dialog displays the newly created API key.
-    *Click Close.
-    *The new API key is listed on the Credentials page under API Keys.
+    * Go to the Google Cloud Platform Console.
+    * Click the project drop-down and select or create the project for which you want to add an API key.
+    * Click the menu button and select APIs & Services > Credentials.
+    * On the Credentials page, click + Create Credentials > API key.
+    * The API key created dialog displays the newly created API key.
+    * Click Close.
+    * The new API key is listed on the Credentials page under API Keys.
     (Remember to restrict the API key before using it in production.)
-    *Save private-keys.json
+    * Save private-keys.json
 
     Set credentials on HARMONI:
 
