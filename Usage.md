@@ -1,31 +1,39 @@
 # Use HARMONI
-## Single container
-### Start HARMONI with single container
-Open the folder:
+## Run HARMONI full container
+### Start HARMONI with full container
+1. Open the folder:
 ~~~
 $ cd ~/catkin_ws/src/HARMONI
 ~~~
-In order to run with window forwarding on linux use:
+2. In order to run with window forwarding on linux use:
 ~~~
 $ xhost +local:
 ~~~
- Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
+3. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
 ~~~
 $ docker-compose -f docker-compose-full.yml up
 ~~~
-Open another terminal and run
+4. Open other three terminals and in each of them run:
 ~~~
 $ docker exec -it harmoni_full bash
 ~~~
-### Run HARMONI with single container
-To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the harmoni_core terminal run:
+If the terminal prints the following message "Hello! Welcome to Harmoni", you successfully enter the container.
+
+### Run HARMONI with full container
+1. To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the one of the three opened terminal run:
 ~~~
 $ roscore
 ~~~
+2. In the second terminal run:
+~~~
+$ rlharmoniservices
+~~~
+3. In the third terminal run:
+~~~
+$ rldemo
+~~~
 
-
-
-## Multiple containers
+## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
 Open the folder:
 ~~~
