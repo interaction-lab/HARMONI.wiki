@@ -65,8 +65,9 @@
     * Go to the Google Cloud Platform Console.
     * Click the project drop-down and select or create the project for which you want to add an API key.
     * Click the menu button and select APIs & Services > Credentials.
-    * On the Credentials page, click + Create Credentials > API key.
-    * The API key created dialog displays the newly created API key.
+    * On the Credentials page, click + Create Credentials > Create ID client OAuth.
+    * Click Service Account, fill the input text with your name. Set the role to Editor, and click end.
+    * Click the menu button and select APIs & Services > Credentials. In the Service Account table (at the bottom of the page) the account you just created will be displayed. Click on edit. Click on add new keys, and save it.
     * Click Close.
     * The new API key is listed on the Credentials page under API Keys.
     (Remember to restrict the API key before using it in production.)
