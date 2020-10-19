@@ -75,15 +75,11 @@
    Note: For Windows you will need to set up docker with WSL2
 
 
-5. Use docker compose to launch the complete system (will build if necessary, use --build to force) for developing:
+5. Use docker compose to launch the complete system **full** (will build if necessary, use --build to force):
    ~~~
    docker-compose -f docker-compose-full.yml up
-   ~~~
-
-6. Open a new terminal to access the container and run:
-   ~~~
-   docker exec -it harmoni_full bash
-   ~~~
+   ~~~ 
+   If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
 
 # Setup without docker
 
