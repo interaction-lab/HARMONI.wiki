@@ -1,29 +1,3 @@
-# Setup harmoni_core without docker
-
-Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
-
-1. Clone the repository:
-   ```bash
-   mkdir -p catkin_ws/src
-   cd catkin_ws/src
-   git clone https://github.com/interaction-lab/HARMONI.git
-   cd ..
-   ```
-2. install dependencies:
-   ```bash
-   sudo apt-get install ros-$ROS_DISTRO-audio-common
-   ```
-
-
-3. Build harmoni core packages:
-   ```bash
-   catkin build harmoni_common_lib harmoni_common_msgs harmoni_decision harmoni_pattern harmoni_recorder
-   ```
-   If you do not have catkin tools installed, follow this instruction (https://catkin-tools.readthedocs.io/en/latest/installing.html) or also install from pip running:
-   
-   ```bash
-   pip3 install --user git+https://github.com/catkin/catkin_tools.git
-   ```
 
 # Setup with Docker (Recommended)
 
@@ -120,6 +94,33 @@ Hello! Welcome to Harmoni
 root@harmoni_full# 
 
 From this point you may launch roscore or any other ros or harmoni command. You will need to do this for every process you wish to run in the container.
+
+# Setup harmoni_core without docker
+
+Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
+
+1. Clone the repository:
+   ```bash
+   mkdir -p catkin_ws/src
+   cd catkin_ws/src
+   git clone https://github.com/interaction-lab/HARMONI.git
+   cd ..
+   ```
+2. install dependencies:
+   ```bash
+   sudo apt-get install ros-$ROS_DISTRO-audio-common
+   ```
+
+
+3. Build harmoni core packages:
+   ```bash
+   catkin build harmoni_common_lib harmoni_common_msgs harmoni_decision harmoni_pattern harmoni_recorder
+   ```
+   If you do not have catkin tools installed, follow this instruction (https://catkin-tools.readthedocs.io/en/latest/installing.html) or also install from pip running:
+   
+   ```bash
+   pip3 install --user git+https://github.com/catkin/catkin_tools.git
+   ```
 
 
 # TODO
