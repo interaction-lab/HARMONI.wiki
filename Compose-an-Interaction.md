@@ -31,6 +31,7 @@ Each action contains the following fields:
 
 ## Modify the interaction
 To compose or modify the interaction, you only need to add a new action into the .json file. 
+You can use VisualStudio Code for editing the json file, in the terminal run: `code`
 For example, if you need to add a GUI into your interaction that start in parallel with speaker and face you can add it as follows:
 ~~~
 [{"set": "sequence", 
