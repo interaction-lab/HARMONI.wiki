@@ -19,6 +19,11 @@ Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
    ```bash
    catkin build harmoni_common_lib harmoni_common_msgs harmoni_decision harmoni_pattern harmoni_recorder
    ```
+   If you do not have catkin tools installed, follow this instruction (https://catkin-tools.readthedocs.io/en/latest/installing.html) or also install from pip running:
+   
+   ```bash
+   pip3 install --user git+https://github.com/catkin/catkin_tools.git
+   ```
 
 # Setup with Docker (Recommended)
 
