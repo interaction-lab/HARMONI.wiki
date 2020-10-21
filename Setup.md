@@ -3,6 +3,7 @@
 
 1. Clone the repository:
    ~~~
+   cd ~
    mkdir catkin_ws
    cd catkin_ws
    mkdir src
@@ -55,22 +56,25 @@
     Set credentials on HARMONI:
 
     ~~~~
-    $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
+    $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano private-keys.json
-    # Copy and paste the json content generated in the previuos steps.
+    # Copy and paste the json content generated in the previous steps.
     ~~~~
 
     Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
 3. Setup audio:
     ~~~~
-    $ cd /catkin_ws/src/HARMONI/dockerfiles/config/
+    $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano asoundrc
     # Update the hardware and soundcard id.
     ~~~~
+    To check your default card sound run: `alsamixer`
+    
 
 4. In order to run with window forwarding on linux use:
    ~~~
+   cd ~/catkin_ws/src/HARMONI
    xhost +local:
    ~~~
 
