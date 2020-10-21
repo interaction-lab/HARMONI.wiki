@@ -2,7 +2,7 @@
 ## Description 
 HARMONI enables to compose an interaction very easily. The interaction consists of different steps, that can be ran all together, or they can wait for another action to accomplish.
 
-~~~
+```javascript
 [{"set": string (sequence, loop), 
   "steps": array
       [
@@ -32,7 +32,7 @@ HARMONI enables to compose an interaction very easily. The interaction consists 
       ]
   }
 ]
-~~~
+```
 The `set` of interaction can be: "sequence" or "loop".
 The `steps` field contains the array of the module that you want to run in sequence, or in parallel (if you add the modules into another array). Each `steps` is then defined into an array of dict which refer to different `action`.
 Each `action` has the name of the module  (e.g., bot, tts, face_mouth, speaker) plus the id that you find in the `/HARMONI/harmoni_core/harmoni_decision/config/configuration.yaml`(e.g., default, micol).
@@ -44,7 +44,7 @@ Each action contains the following fields:
 - wait_for: string (new: if you are waiting for the results of the previous module to start the action)
 
 For example, the _demo.json_ example is the following:
-~~~
+```javascript
 [{"set": "sequence", 
   "steps": 
       [
@@ -67,7 +67,7 @@ For example, the _demo.json_ example is the following:
    ]
   }
 ]
-~~~
+```
 In this example, we want to run in sequence (`"set": "sequence"`) the following steps:
 - Send a request (`"action_goal": "REQUEST"`) with message "hey" (`"trigger": "hey"`) to an external service AWS Lex (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `bot_default`
 - Once we get the result from `bot_default`, we send a request (`"action_goal": "REQUEST"`) (with message equal to the result received) to an external service AWS Polly (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `tts_default`,
@@ -84,7 +84,7 @@ In your terminal run: `code` or whatever editor you prefer to edit the json file
 For example, if you need to add the gesture (which is an actuator) of the robot in parallel with the speaker for seeing the robot movements you should send a command. Add the following in `demo.json`:
 
 
-~~~
+```javascript
 [{"set": "sequence", 
   "steps": 
       [
@@ -109,7 +109,7 @@ For example, if you need to add the gesture (which is an actuator) of the robot 
        ]
   }
 ]
-~~~
+```
 When you modified it, you can test it exiting the rldemo (ctrl-c), and re-running it with the command:
 `rldemo`
 If you have killed also `rlharmoniservices` and `rlhardwareservices`, rerun them as well.
