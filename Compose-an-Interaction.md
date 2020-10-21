@@ -57,10 +57,7 @@ For example, the _demo.json_ example is the following:
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-        ],
-        {"web_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-       ]
+        ]
   }
 ]
 ~~~
@@ -70,7 +67,7 @@ In this example, we want to run in sequence (`"set": "sequence"`) the following 
 - Once we get the result from `tts_default`, we want to send a do command (`"action_goal": "DO"`) to two actuators (`"resource_type": "actuator"`) in parallel (in the array):
      1. the facial expression and lipsync with `face_mouth_default` without waiting for the response (`"wait_for": ""`)
      2. the audio synthesized file with `speaker_default` and wait for its response before running the following step(`"wait_for": "new"`)
-- The last step consists of displaying the input text bot in the browser, sending a do command (`"action_goal": "DO"`) to the actuator (`"resource_type": "actuator"`) named as `web_default`
+
 
 At this point the interaction ends.
 
@@ -78,7 +75,9 @@ At this point the interaction ends.
 To compose or modify the interaction, you only need to add a new action into the `demo.json` file. 
 You can use VisualStudio Code for editing the json file in your host machine. 
 In your terminal run: `code` or whatever editor you prefer to edit the json file.
-For example, if you need to add _set_ of _steps_ which enters in a _loop_ to keep chatting during your interaction, you can add it as follows in `demo.json`:
+For example, if you need to add a GUI for replying to the robot to keep chatting during your interaction, you can add it in `demo.json`.
+The last step will consist of displaying the input text bot in the browser, sending a do command (`"action_goal": "DO"`) to the actuator (`"resource_type": "actuator"`) named as `web_default`.
+
 ~~~
 [{"set": "sequence", 
   "steps": 
@@ -95,21 +94,6 @@ For example, if you need to add _set_ of _steps_ which enters in a _loop_ to kee
         ],
         {"web_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-       ]
-  },
-{"set": "lop", 
-  "steps": 
-      [
-        {"bot_default": 
-           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "hey"}}, 
-        {"tts_default": 
-           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
-        [
-         {"face_mouth_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
-         {"speaker_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-        ]
        ]
   }
 ]
