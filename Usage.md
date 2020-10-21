@@ -51,14 +51,22 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
    If it works, exit and following the next steps.
    If it doesn't re-do step 1, and reiterate step 2 until the audio works.
 
+3. Run the following bash script:
+
+~~~
+$ run_demo.sh
+~~~
+
 3. To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the one of the three opened terminal run:
 ~~~
 $ roscore
 ~~~
+
 4. In the second terminal run:
 ~~~
 $ rlharmoniservices
 ~~~
+
 5. In the third terminal run:
 ~~~
 $ export DISPLAY=:0
