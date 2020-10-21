@@ -46,7 +46,7 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
     To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
     For example running `aplay -l`:
     ~~~~
-    card **1**: PCH [HDA Intel PCH], device **0**: ALC283 Analog [ALC283 Analog]
+    card 1: PCH [HDA Intel PCH], device 0: ALC283 Analog [ALC283 Analog]
     ~~~~
     In this case the `.asoundrc` file will be:
     ~~~~
