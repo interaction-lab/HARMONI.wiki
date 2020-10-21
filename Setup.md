@@ -83,7 +83,9 @@ ctl.!default {
   card 1n
 }
 ~~~~
-     The speaker device is controlled by the hw values, currently listed as 0,0. To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
+     
+     The speaker device is controlled by the hw values, currently listed as 0,0. 
+     To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
     
 
 4. In order to run with window forwarding on linux use:
