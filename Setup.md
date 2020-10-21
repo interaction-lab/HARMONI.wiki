@@ -12,6 +12,16 @@
    cd HARMONI
    ~~~
 
+1.5 Pull the containers (optional):
+
+   You may either build or pull containers to run harmoni. Pulling containers is generally faster and can be done as:
+
+   ~~~
+   docker pull harmoniteam/harmoni:kinetic-full
+   ~~~
+
+   If you would like to use all the containers we have provided a script in dockerfiles/pull_images.sh for getting all the current images, which includes both kinetic and noetic. If you run a compose file without pulling, the images will be automatically built.
+
 2. Only if you haven't already done it, set up cloud services/keys (optional):
 
     (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
