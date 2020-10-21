@@ -12,7 +12,7 @@ $ xhost +local:
 ~~~
 $ docker-compose -f docker-compose-full.yml up
 ~~~
-4. Open other three terminals and in each of them run:
+4. Open other four terminals and in each of them run:
 ~~~
 $ docker exec -it harmoni_full bash
 ~~~
