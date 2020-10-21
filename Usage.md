@@ -33,17 +33,19 @@ $ export DISPLAY=:0
 $ rlhardwareservices
 ~~~
 Open the following links in the browser:
-* http://172.18.3.4:8081
+* http://172.18.3.4:8081 (face of the robot)
+* http://172.18.3.4:8082 (web interface for replying to the robot)
 
-If it successfully works, a face will be display in the screen.
-4.  Reorganize the window in order to see face, and the simulator like this
-![screen](https://github.com/interaction-lab/HARMONI/blob/develop/screen_demo.png)
+If it does not display anything, please refresh the page.
+If it successfully works, a face will be display in the screen in http://172.18.3.4:8081, and a green screen will display in http://172.18.3.4:8082. 
+4.  Reorganize the window in order to see face, and the terminals
 
 In the forth terminal run:
 ~~~
 $ rldemo
 ~~~
-You should listen to the robot greeting you (you will see the lip-sync in the face browser).
+You should listen to the robot greeting you (you will see the lip-sync in the face browser). You can reply it typing your answer in http://172.18.3.4:8082. 
+When you type your name, the robot will reply you back, but the interaction will finish (it is not a back and forth dialogue).
 
 ## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
