@@ -20,7 +20,8 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
 
 ### Run HARMONI with full container
 1. Setup audio:
-    Check which is your default card sound running: `aplay -l`
+    Check which is your default card sound running: `aplay -l`.
+    Then use the card information to edit the configuration file in the root.
     ~~~~
     $ cd /root
     $ nano .asoundrc
