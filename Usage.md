@@ -45,7 +45,9 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
     The speaker device is controlled by the hw values, currently listed as 0,0 (the card `x` should be the same number of the first number in `hw:"x,y"`, and `y` refers to the device number). 
     To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
     For example running `aplay -l`:
-   ` card **1**: PCH [HDA Intel PCH], device **0**: ALC283 Analog [ALC283 Analog]`
+    ~~~~
+    card **1**: PCH [HDA Intel PCH], device **0**: ALC283 Analog [ALC283 Analog]
+    ~~~~
     In this case the `.asoundrc` file will be:
     ~~~~
     pcm.!default {
