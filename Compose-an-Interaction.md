@@ -53,30 +53,36 @@ For example, the _demo.json_ example is the following:
         {"tts_default": 
            {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
         [
-         {"face_mouth_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-        ]
+        ],
+        {
+            "web_default": {
+                "action_goal": "REQUEST",
+                "resource_type": "service",
+                "wait_for": "new",
+                "trigger": "[{'component_id':'container_2', 'set_content':''}]"
+            }
+        }
+   ]
   }
 ]
 ~~~
 In this example, we want to run in sequence (`"set": "sequence"`) the following steps:
 - Send a request (`"action_goal": "REQUEST"`) with message "hey" (`"trigger": "hey"`) to an external service AWS Lex (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `bot_default`
 - Once we get the result from `bot_default`, we send a request (`"action_goal": "REQUEST"`) (with message equal to the result received) to an external service AWS Polly (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `tts_default`,
-- Once we get the result from `tts_default`, we want to send a do command (`"action_goal": "DO"`) to two actuators (`"resource_type": "actuator"`) in parallel (in the array):
-     1. the facial expression and lipsync with `face_mouth_default` without waiting for the response (`"wait_for": ""`)
-     2. the audio synthesized file with `speaker_default` and wait for its response before running the following step(`"wait_for": "new"`)
+- Once we get the result from `tts_default`, we want to send a do command (`"action_goal": "DO"`) to the actuator speaker (`"resource_type": "actuator"`) in parallel (in the array):
+     1. the audio synthesized file with `speaker_default` and wait for its response before running the following step(`"wait_for": "new"`)
+- The last step will consist of displaying the input text bot in the browser, sending a do command (`"action_goal": "DO"`) to the actuator (`"resource_type": "actuator"`) named as `web_default`.
 
-
-At this point the interaction ends.
+At this point you can interact with the robot through the chat in the browser.
 
 ## Modify the interaction
 To compose or modify the interaction, you only need to add a new action into the `demo.json` file. 
 You can use VisualStudio Code for editing the json file in your host machine. 
 In your terminal run: `code` or whatever editor you prefer to edit the json file.
-For example, if you need to add a GUI for replying to the robot to keep chatting during your interaction, you can add it in `demo.json`.
-The last step will consist of displaying the input text bot in the browser, sending a do command (`"action_goal": "DO"`) to the actuator (`"resource_type": "actuator"`) named as `web_default`.
+For example, if you need to add the gesture of the robot in parallel with the speaker for seeing the robot movements you can add it in `demo.json` .
+
 
 ~~~
 [{"set": "sequence", 
@@ -87,7 +93,7 @@ The last step will consist of displaying the input text bot in the browser, send
         {"tts_default": 
            {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
         [
-         {"face_mouth_default": 
+         {"gesture_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
