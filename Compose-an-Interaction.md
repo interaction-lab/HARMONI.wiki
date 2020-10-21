@@ -81,7 +81,7 @@ At this point you can interact with the robot through the chat in the browser.
 To compose or modify the interaction, you only need to add a new action into the `demo.json` file. 
 You can use VisualStudio Code for editing the json file in your host machine. 
 In your terminal run: `code` or whatever editor you prefer to edit the json file.
-For example, if you need to add the gesture of the robot in parallel with the speaker for seeing the robot movements you can add it in `demo.json` .
+For example, if you need to add the gesture (which is an actuator) of the robot in parallel with the speaker for seeing the robot movements you should send a command. Add the following in `demo.json`:
 
 
 ~~~
