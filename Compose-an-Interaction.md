@@ -78,7 +78,7 @@ At this point the interaction ends.
 To compose or modify the interaction, you only need to add a new action into the `demo.json` file. 
 You can use VisualStudio Code for editing the json file in your host machine. 
 In your terminal run: `code` or whatever editor you prefer to edit the json file.
-For example, if you need to add _set_ of _steps_ which enters in a _loop_ into your interaction, you can add it as follows:
+For example, if you need to add _set_ of _steps_ which enters in a _loop_ to keep chatting during your interaction, you can add it as follows in `demo.json`:
 ~~~
 [{"set": "sequence", 
   "steps": 
@@ -109,9 +109,7 @@ For example, if you need to add _set_ of _steps_ which enters in a _loop_ into y
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-        ],
-        {"web_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+        ]
        ]
   }
 ]
