@@ -87,7 +87,7 @@
    ~~~ 
    If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
 
-6. To get into this container, you will need to run the following to mount a terminal into the container:
+6. Open a new terminal. To get into this container, you will need to run the following to mount a terminal into the container:
    ~~~
    docker exec -it harmoni_full bash
    ~~~ 
