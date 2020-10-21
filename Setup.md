@@ -70,7 +70,20 @@
     $ nano .asoundrc
     # Update the hardware and soundcard id.
     ~~~~
-    To check your default card sound run: `aplay -L`
+    The speaker device is configured in the dockerfiles/config/.asoundrc file, whose contents are shown below:
+~~~~
+pcm.!default {
+  type plug
+  slave {
+    pcm "hw:0,0"
+  }
+}
+ctl.!default {
+  type hw
+  card 1n
+}
+~~~~
+     The speaker device is controlled by the hw values, currently listed as 0,0. To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
     
 
 4. In order to run with window forwarding on linux use:
