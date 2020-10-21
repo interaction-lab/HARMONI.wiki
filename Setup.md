@@ -91,13 +91,14 @@
    ~~~
    docker exec -it harmoni_full bash
    ~~~ 
-If this is successful, you will see:
-
-Hello! Welcome to Harmoni
-11:47 AM [develop !*] ~/harmoni_catkin_ws/src/HARMONI :
-root@harmoni_full# 
-
-From this point you may launch roscore or any other ros or harmoni command. You will need to do this for every process you wish to run in the container.
+   If this is successful, you will see:
+  ~~~
+  Hello! Welcome to Harmoni
+  11:47 AM [develop] ~/harmoni_catkin_ws/src/HARMONI :
+  root@harmoni_full# 
+  ~~~ 
+  From this point you may launch `roscore` or any other ros or harmoni command. 
+  You will need to do this for every process you wish to run in the container.
 
 # Setup harmoni_core without docker
 
