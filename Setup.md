@@ -1,13 +1,19 @@
 
 # Setup with Docker (Recommended)
 
+Note: To complete these steps you will need to have docker working on your machine. We recommend you follow the steps here: https://docs.docker.com/engine/install/ubuntu/ and verify your install with:
+~~~
+sudo docker run hello-world
+~~~
+
+To avoid entering sudo, run the following:
+~~~
+sudo usermod -aG docker ${USER}
+su - ${USER}
+~~~
+
 1. Clone the repository:
    ~~~
-   cd ~
-   mkdir catkin_ws
-   cd catkin_ws
-   mkdir src
-   cd src
    git clone https://github.com/interaction-lab/HARMONI.git
    cd HARMONI
    ~~~
@@ -25,7 +31,7 @@
 
    For additional information on building or running harmoni containers, see dockerfiles/README.md.
 
-2. Only if you haven't already done it, set up cloud services/keys (optional):
+2. Some Harmoni interactions require accounts with cloud services (Such as Amazon Polly). If you do not already have them set up, set up cloud services/keys (optional):
 
     (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
 
@@ -47,7 +53,8 @@
     # Enter the IAM user access and secret keys here.
     ~~~~
 
-    (If you are planning on using dialogflow or other google services)   
+    If you are planning on using dialogflow or other google services:
+  
     You need to update private-keys.json in ./dockerfiles/config/ with your google credentials.
     When you activate google account API, you can create credentials for connecting HARMONI with your account, following this instraction.
     Get the API key (https://developers.google.com/maps/documentation/maps-static/get-api-key)
@@ -79,7 +86,6 @@
 
 3. In order to run with window forwarding on linux use:
    ~~~
-   cd ~/catkin_ws/src/HARMONI
    xhost +local:
    ~~~
 
@@ -108,6 +114,8 @@
    ~~~
    started core service [/rosout]
    ~~~
+
+You are now set up for Harmoni with Docker! Go to Usage to see more about running Harmoni next.
 
 # Setup harmoni_core without docker
 
