@@ -66,7 +66,7 @@
 3. Setup audio:
     ~~~~
     $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
-    $ nano asoundrc
+    $ nano .asoundrc
     # Update the hardware and soundcard id.
     ~~~~
     To check your default card sound run: `alsamixer`
