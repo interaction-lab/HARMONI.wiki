@@ -64,12 +64,13 @@
     Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
 3. Setup audio:
+    Check which is your default card sound running: `aplay -L`
     ~~~~
     $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano .asoundrc
     # Update the hardware and soundcard id.
     ~~~~
-    To check your default card sound run: `alsamixer`
+    To check your default card sound run: `aplay -L`
     
 
 4. In order to run with window forwarding on linux use:
