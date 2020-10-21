@@ -1,27 +1,41 @@
 # Interaction Script
 ## Description 
 HARMONI enables to compose an interaction very easily. The interaction consists of different steps, that can be ran all together, or they can wait for another action to accomplish.
-The _demo.json_ example is the following:
+
 ~~~
-[{"set": "sequence", 
-  "steps": 
+[{"set": string (sequence, loop), 
+  "steps": array
       [
-        {"bot_micol": 
-           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "\"hey\""}}, 
-        {"tts_default": 
-           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
-        [
-         {"face_mouth_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
-         {"speaker_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+        {$step: ($step = name of the action, e.g. bot_default)
+            {"action_goal": string ("REQUEST", "DO", "START", "STOP"), 
+             "resource_type": string ("service", "actuator", "sensor", "detector"),
+             "wait_for": string ("" --> empty if the next step does not wait for current action result for starting, "new"--> next action wait until the current action return a result),
+             "trigger": string (trigger input for the current action)
+             }
+        },
+        [ if you want to run steps in parallel, add them into an array
+            {$step: ($step = name of the action, e.g. bot_default)
+              {"action_goal": string ("REQUEST", "DO", "START", "STOP"), 
+               "resource_type": string ("service", "actuator", "sensor", "detector"),
+               "wait_for": string ("" --> empty if the next step does not wait for current action result for starting, "new"--> next action wait until the current action return a result),
+               "trigger": string (trigger input for the current action)
+             }
+            },
+            {$step: ($step = name of the action, e.g. bot_default)
+              {"action_goal": string ("REQUEST", "DO", "START", "STOP"), 
+               "resource_type": string ("service", "actuator", "sensor", "detector"),
+               "wait_for": string ("" --> empty if the next step does not wait for current action result for starting, "new"--> next action wait until the current action return a result),
+               "trigger": string (trigger input for the current action)
+             }
+            }
         ]
-       ]
+      ]
   }
 ]
 ~~~
-The _set_ of interaction is composed by a _sequence_ of action. Each _steps_ is then defined into an array of dict.
-Each action has the name of the module  (e.g., bot, tts, face_mouth, speaker) plus the id that you find in the `/HARMONI/harmoni_core/harmoni_decision/config/configuration.yaml`(e.g., default, micol).
+The `set` of interaction can be: "sequence" or "loop".
+The `steps` field contains the array of the module that you want to run in sequence, or in parallel (if you add the modules into another array). Each `steps` is then defined into an array of dict which refer to different `action`.
+Each `action` has the name of the module  (e.g., bot, tts, face_mouth, speaker) plus the id that you find in the `/HARMONI/harmoni_core/harmoni_decision/config/configuration.yaml`(e.g., default, micol).
 The name is: $MODULENAME + "_" + $MODULEID.
 If the actions should start in parallel, you need to insert them into an array.
 Each action contains the following fields:
@@ -29,26 +43,75 @@ Each action contains the following fields:
 - resource_type: string (actuator, detector, sensor)
 - wait_for: string (new: if you are waiting for the results of the previous module to start the action)
 
-## Modify the interaction
-To compose or modify the interaction, you only need to add a new action into the .json file. 
-You can use VisualStudio Code for editing the json file, in the terminal run: `code`
-For example, if you need to add a GUI into your interaction that start in parallel with speaker and face you can add it as follows:
+For example, the _demo.json_ example is the following:
 ~~~
 [{"set": "sequence", 
   "steps": 
       [
-        {"bot_micol": 
-           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "\"hey\""}}, 
+        {"bot_default": 
+           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "hey"}}, 
         {"tts_default": 
            {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
         [
-         {"web_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}},
          {"face_mouth_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
-        ]
+        ],
+        {"web_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+       ]
+  }
+]
+~~~
+In this example, we want to run in sequence (`"set": "sequence"`) the following steps:
+- Send a request (`"action_goal": "REQUEST"`) with message "hey" (`"trigger": "hey"`) to an external service AWS Lex (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `bot_default`
+- Once we get the result from `bot_default`, we send a request (`"action_goal": "REQUEST"`) (with message equal to the result received) to an external service AWS Polly (`"resource_type": "service"`) and wait for the response (`"wait_for": "new"`) with the action `tts_default`,
+- Once we get the result from `tts_default`, we want to send a do command (`"action_goal": "DO"`) to two actuators (`"resource_type": "actuator"`) in parallel (in the array):
+     1. the facial expression and lipsync with `face_mouth_default` without waiting for the response (`"wait_for": ""`)
+     2. the audio synthesized file with `speaker_default` and wait for its response before running the following step(`"wait_for": "new"`)
+- The last step consists of displaying the input text bot in the browser, sending a do command (`"action_goal": "DO"`) to the actuator (`"resource_type": "actuator"`) named as `web_default`
+
+At this point the interaction ends.
+
+## Modify the interaction
+To compose or modify the interaction, you only need to add a new action into the `demo.json` file. 
+You can use VisualStudio Code for editing the json file in your host machine. 
+In your terminal run: `code` or whatever editor you prefer to edit the json file.
+For example, if you need to add _set_ of _steps_ which enters in a _loop_ into your interaction, you can add it as follows:
+~~~
+[{"set": "sequence", 
+  "steps": 
+      [
+        {"bot_default": 
+           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "hey"}}, 
+        {"tts_default": 
+           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
+        [
+         {"face_mouth_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
+         {"speaker_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+        ],
+        {"web_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+       ]
+  },
+{"set": "lop", 
+  "steps": 
+      [
+        {"bot_default": 
+           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new", "trigger": "hey"}}, 
+        {"tts_default": 
+           {"action_goal": "REQUEST", "resource_type": "service", "wait_for": "new"}}, 
+        [
+         {"face_mouth_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": ""}}, 
+         {"speaker_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+        ],
+        {"web_default": 
+           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
        ]
   }
 ]
