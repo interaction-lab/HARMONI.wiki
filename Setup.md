@@ -12,7 +12,7 @@
    cd HARMONI
    ~~~
 
-2. Set up cloud services/keys (optional):
+2. Only if you haven't already done it, set up cloud services/keys (optional):
 
     (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
 
