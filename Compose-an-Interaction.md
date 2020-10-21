@@ -98,8 +98,14 @@ For example, if you need to add the gesture (which is an actuator) of the robot 
          {"speaker_default": 
            {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
         ],
-        {"web_default": 
-           {"action_goal": "DO", "resource_type": "actuator", "wait_for": "new"}}
+        {
+            "web_default": {
+                "action_goal": "REQUEST",
+                "resource_type": "service",
+                "wait_for": "new",
+                "trigger": "[{'component_id':'container_2', 'set_content':''}]"
+            }
+        }
        ]
   }
 ]
