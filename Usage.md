@@ -56,39 +56,30 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
 ~~~
 $ run_demo.sh
 ~~~
-
-3. To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the one of the three opened terminal run:
+The run_demo script contains different commands to start with HARMONI:
 ~~~
 $ roscore
-~~~
-
-4. In the second terminal run:
-~~~
 $ rlharmoniservices
-~~~
-
-5. In the third terminal run:
-~~~
-$ export DISPLAY=:0
 $ rlhardwareservices
+$ rldemo
 ~~~
-Open the following links in the browser:
+To begin working with ROS, we started with `roscore`. The docker containers have been networked so we only need to invoke one core in one of the containers. 
+Then we startup the HARMONI modules (`rlharmoniservices`, `rlhardwareservices`), and we run the interaction demo with `rldemo`.
+
+
+4. Open the following links in the browser:
 * http://172.18.3.4:8081 (face of the robot)
 * http://172.18.3.4:8082 (web interface for replying to the robot)
 
 If it does not display anything, please refresh the page.
 If it successfully works, a face will be display in the screen in http://172.18.3.4:8081, and a green screen will display in http://172.18.3.4:8082. 
 
-6.  Reorganize the window in order to see face, web page, and the terminals
+5.  Reorganize the window in order to see face, web page, and the terminals
 
-In the forth terminal run the following command to start the interaction:
-~~~
-$ rldemo
-~~~
 You should listen to the robot greeting you (you will NOT see the lip-sync in the face browser in the demo). You can reply it typing your answer in http://172.18.3.4:8082. 
 When you type your name, the robot will reply you back. You can start a back and forth dialogue.
 
-If you cannot listen to the audio, please check again in the container the `/root/.asoundrc` file and edit it according to your sound card.
+If you cannot listen to the audio, please check again in the container the `/root/.asoundrc` file and edit it according to your sound card (see Step 1 of Run).
 
 ## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
