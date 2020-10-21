@@ -64,7 +64,7 @@
     Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
 3. Setup audio:
-    Check which is your default card sound running: `aplay -L`
+    Check which is your default card sound running: `aplay -l`
     ~~~~
     $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano .asoundrc
@@ -81,11 +81,11 @@
     }
     ctl.!default {
       type hw
-       card 1n
+       card 0
     }
     ~~~~
      
-    The speaker device is controlled by the hw values, currently listed as 0,0. 
+    The speaker device is controlled by the hw values, currently listed as 0,0 (the card 0 should be the same number of the first number in hw:"0,0"). 
     To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
     
 
