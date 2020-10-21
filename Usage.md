@@ -19,15 +19,46 @@ $ docker exec -it harmoni_full bash
 If the terminal prints the following message "Hello! Welcome to Harmoni", you successfully enter the container.
 
 ### Run HARMONI with full container
-1. To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the one of the three opened terminal run:
+1. Setup audio:
+    Check which is your default card sound running: `aplay -l`
+    ~~~~
+    $ cd /root
+    $ nano .asoundrc
+    # Update the hardware and soundcard id.
+    ~~~~
+    The contents are shown below:
+    
+    ~~~~
+    pcm.!default {
+      type plug
+      slave {
+        pcm "hw:0,0"
+      }
+    }
+    ctl.!default {
+      type hw
+       card 0
+    }
+    ~~~~
+     
+    The speaker device is controlled by the hw values, currently listed as 0,0 (the card 0 should be the same number of the first number in hw:"0,0"). 
+    To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
+2. Test the audio with the following command:
+   ~~~~  
+   roslaunch harmoni_speaker speaker_service test:=true
+   ~~~~
+   If it works, exit and following the next steps.
+   If it doesn't re-do step 1, and reiterate step 2 until the audio works.
+
+3. To begin working with ROS, we must start with roscore. The docker containers have been networked so we only need to invoke one core in one of the containers. In the one of the three opened terminal run:
 ~~~
 $ roscore
 ~~~
-2. In the second terminal run:
+4. In the second terminal run:
 ~~~
 $ rlharmoniservices
 ~~~
-3. In the third terminal run:
+5. In the third terminal run:
 ~~~
 $ export DISPLAY=:0
 $ rlhardwareservices
@@ -38,7 +69,7 @@ Open the following links in the browser:
 
 If it does not display anything, please refresh the page.
 If it successfully works, a face will be display in the screen in http://172.18.3.4:8081, and a green screen will display in http://172.18.3.4:8082. 
-4.  Reorganize the window in order to see face, web page, and the terminals
+6.  Reorganize the window in order to see face, web page, and the terminals
 
 In the forth terminal run the following command to start the interaction:
 ~~~
