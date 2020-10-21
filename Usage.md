@@ -56,13 +56,7 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
 ~~~
 $ run_demo.sh
 ~~~
-The run_demo script contains different commands to start with HARMONI:
-~~~
-$ roscore
-$ rlharmoniservices
-$ rlhardwareservices
-$ rldemo
-~~~
+The run_demo script contains different commands to start with HARMONI.
 To begin working with ROS, we started with `roscore`. The docker containers have been networked so we only need to invoke one core in one of the containers. 
 Then we startup the HARMONI modules (`rlharmoniservices`, `rlhardwareservices`), and we run the interaction demo with `rldemo`.
 
