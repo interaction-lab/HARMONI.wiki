@@ -1,5 +1,5 @@
 ## Run HARMONI full container
-### Start HARMONI with full container
+### Start HARMONI with the harmoni_full container
 1. Open the folder:
 ~~~
 $ cd ~/catkin_ws/src/HARMONI
