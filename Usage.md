@@ -40,14 +40,14 @@ If it does not display anything, please refresh the page.
 If it successfully works, a face will be display in the screen in http://172.18.3.4:8081, and a green screen will display in http://172.18.3.4:8082. 
 4.  Reorganize the window in order to see face, web page, and the terminals
 
-In the forth terminal run:
+In the forth terminal run the following command to start the interaction:
 ~~~
 $ rldemo
 ~~~
-You should listen to the robot greeting you (you will see the lip-sync in the face browser). You can reply it typing your answer in http://172.18.3.4:8082. 
-When you type your name, the robot will reply you back. You can start a back and forth dialogue).
+You should listen to the robot greeting you (you will NOT see the lip-sync in the face browser in the demo). You can reply it typing your answer in http://172.18.3.4:8082. 
+When you type your name, the robot will reply you back. You can start a back and forth dialogue.
 
-If you cannot listen to the audio, please check again in the container the /root/.asoundrc file and edit it according to your sound card.
+If you cannot listen to the audio, please check again in the container the `/root/.asoundrc` file and edit it according to your sound card.
 
 ## Run HARMONI Multiple containers
 ### Start HARMONI with multiple containers
