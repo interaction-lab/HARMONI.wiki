@@ -12,7 +12,8 @@
    cd HARMONI
    ~~~
 
-1.5 Pull the containers (optional):
+
+   1.5 Pull the containers (optional):
 
    You may either build or pull containers to run harmoni. Pulling containers is generally faster and can be done as:
 
