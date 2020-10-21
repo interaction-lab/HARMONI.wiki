@@ -63,33 +63,8 @@
 
     Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
-3. Setup audio:
-    Check which is your default card sound running: `aplay -l`
-    ~~~~
-    $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
-    $ nano .asoundrc
-    # Update the hardware and soundcard id.
-    ~~~~
-    The speaker device is configured in the dockerfiles/config/.asoundrc file, whose contents are shown below:
-    
-    ~~~~
-    pcm.!default {
-      type plug
-      slave {
-        pcm "hw:0,0"
-      }
-    }
-    ctl.!default {
-      type hw
-       card 0
-    }
-    ~~~~
-     
-    The speaker device is controlled by the hw values, currently listed as 0,0 (the card 0 should be the same number of the first number in hw:"0,0"). 
-    To choose a speaker you may need to use the command `aplay -l `  to see what devices are available.
-    
 
-4. In order to run with window forwarding on linux use:
+3. In order to run with window forwarding on linux use:
    ~~~
    cd ~/catkin_ws/src/HARMONI
    xhost +local:
@@ -98,13 +73,13 @@
    Note: For Windows you will need to set up docker with WSL2
 
 
-5. Use docker compose to launch the complete system **full** (will build if necessary, use --build to force):
+4. Use docker compose to launch the complete system **full** (will build if necessary, use --build to force):
    ~~~
    docker-compose -f docker-compose-full.yml up
    ~~~ 
    If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
 
-6. Open a new terminal. To get into this container, you will need to run the following to mount a terminal into the container:
+5. Open a new terminal. To get into this container, you will need to run the following to mount a terminal into the container:
    ~~~
    docker exec -it harmoni_full bash
    ~~~ 
