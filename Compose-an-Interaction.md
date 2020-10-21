@@ -104,3 +104,6 @@ For example, if you need to add the gesture (which is an actuator) of the robot 
   }
 ]
 ~~~
+When you modified it, you can test it exiting the rldemo (ctrl-c), and re-running it with the command:
+`rldemo`
+If you have killed also `rlharmoniservices` and `rlhardwareservices`, rerun them as well.
