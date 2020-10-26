@@ -33,6 +33,9 @@ $NAME
 For setting the parameters of the different packages, the HARMONI team provided a configuration.yaml file, which can be changed according to the user setup requirements.
 
 ## HARMONI Unit
-Nearly everything in HARMONI is a ROS node called a HARMONI unit. The HARMONI unit consists of two classes, a Service Server and a Service Manager, which standardize the interface for a given node as shown [here](https://app.lucidchart.com/publicSegments/view/54f3af32-c7b8-46e3-a594-570f2b19c70f/image.pdf).
+
+[[/images/HarmoniUnitUML.png]]
+
+Nearly everything in HARMONI is a ROS node called a HARMONI unit. The HARMONI unit consists of two classes, a Service Server and a Service Manager, which standardize the interface for a given node as shown above.
 
 The Harmoni Unit standardizes the communication and control interface for each node, allowing other nodes to control a unit with minimal knowledge of the internal workings. 
