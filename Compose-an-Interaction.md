@@ -1,4 +1,8 @@
 # Interaction Script
+
+[[/images/PatternBehaviorTree.png]]  
+_An example interaction script pictured as a behavior tree._
+
 ## Description 
 HARMONI enables to compose an interaction very easily. The interaction consists of different steps, that can be ran all together, or they can wait for another action to accomplish.
 
