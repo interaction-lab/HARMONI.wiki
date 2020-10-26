@@ -11,6 +11,8 @@ The HARMONI repository is organized into the following packages, based on the fu
   - harmoni_dialogues - _processing user speech (text) and return robot speech (text)_
   - harmoni_sensors - _reading physical sensors and publishing sensor streams_
 
+[[/images/PackageOrganization.png]]
+
 ## Harmoni Packages
 Harmoni follows the standard ROS conventions for package structure, as follows:
 ``` bash
