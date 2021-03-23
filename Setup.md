@@ -1,3 +1,11 @@
+##### Table of Contents  
+[Setup with Docker (Recommended)](#setup-with-docker-recommended) \
+[Setup harmoni_core without docker](#setup-harmoni_core-without-docker) \
+--[TODO](#todo) \
+[Configuration](#configuration) \
+--[Audio](#audio) \
+--[Video](#video) \
+--[Web services](#web-services) 
 
 # Setup with Docker (Recommended)
 
@@ -143,9 +151,7 @@ Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
    ```bash
    pip3 install --user git+https://github.com/catkin/catkin_tools.git
    ```
-
-
-# TODO
+## TODO
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
 
 We recommend extending the blacklist packages to include:
@@ -154,3 +160,24 @@ catkin config --init -DCMAKE_BUILD_TYPE=Release --blacklist rqt_rviz rviz_plugin
 ~~~
 
 We provide the script installation.sh to set up after ROS is installed.
+
+# Configuration
+
+*How to configure hardware and external endpoints that connect to HARMONI.*
+
+## Audio
+
+Check the .asoundrc file to ensure it refers to the appropriate sound device on your system. Modify it to match the audio device you find by running `aplay -l` or `arecord -l`
+
+## Video
+
+Usually the defaults will work here. If you have trouble, verify which device you are pulling video from [reference](https://askubuntu.com/a/848390): 
+```bash
+sudo apt-get install v4l-utils
+v4l2-ctl --list-devices
+```
+Then modify your docker-compose file (e.g. `docker-compose-full.yml`) to select the desired video device. If you wanted to use `/dev/video1`, then you would replace the line under `devices:` which says `/dev/video0:/dev/video0` with `/dev/video1:/dev/video`
+
+## Web Services
+
+This has mostly been covered. In general, ensure you have stored your private keys/config/credentials in `~/.aws` or `~/.gcp`. The associated command line tools will usually do this for you.
