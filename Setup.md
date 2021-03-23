@@ -167,7 +167,7 @@ We provide the script installation.sh to set up after ROS is installed.
 
 ## Audio
 
-Check the .asoundrc file to ensure it refers to the appropriate sound device on your system. Modify it to match the audio device you find by running `aplay -l` or `arecord -l`
+Check the `.asoundrc` file (located in `HARMONI/dockerfiles/config`) to ensure it refers to the appropriate sound device on your system. Determine which audio device you want to use by running `aplay -l` or `arecord -l` and update aforementioned `.asoundrc` file. *Note: make sure you can see hidden files*.
 
 ## Video
 
