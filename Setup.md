@@ -171,7 +171,7 @@ Check the `.asoundrc` file (located in `HARMONI/dockerfiles/config`) to ensure i
 
 ## Video
 
-Usually the defaults will work here. If you have trouble, verify which device you are pulling video from [reference](https://askubuntu.com/a/848390): 
+Usually the defaults will work here. If you have trouble, verify which device you are pulling video from ([reference](https://askubuntu.com/a/848390)): 
 ```bash
 sudo apt-get install v4l-utils
 v4l2-ctl --list-devices
