@@ -18,6 +18,8 @@
 
 # Contributing
  [Package](Contributing-Package)
+ 
+ [Setting Up a New Robot](Setting-Up-a-New-Robot)
 
 
   
