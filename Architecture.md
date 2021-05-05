@@ -21,13 +21,15 @@ $NAME
        |__ configuration.yaml
     |__ launch
        |__ $NAME_service.launch
-    |__ scripts
+    |__ nodes
         |__ $NAME
             |__ $NAME_service.py
             |__ *.py
     |__ src
         |__ $NAME
             |__ *.py
+    |__ tests
+        |__ *.py
     |__ CMakeLists.txt
     |__ package.xml
     |__ setup.py

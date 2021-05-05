@@ -2,7 +2,7 @@
  
  [HARMONI](Home)	
 
- [Architecture](Architecture)	
+ [Package List and Architecture](Architecture)	
 
  [Harmoni and Docker](Harmoni-and-Docker)	
 
@@ -12,14 +12,11 @@
  [Usage](Usage)	
 
  [Compose an Interaction](Compose-an-Interaction)	
-
-# Running a test	
- [Testing](Testing)	
-
-# Contributing
- [Package](Contributing-Package)
  
  [Setting Up a New Robot](Setting-Up-a-New-Robot)
 
+# Testing Conventions	
+ [Testing](Testing)	
 
-  
+# Contributing
+ [New Packages](Contributing-Package)

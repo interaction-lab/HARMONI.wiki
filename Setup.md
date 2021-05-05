@@ -1,46 +1,46 @@
-##### Table of Contents  
+### Table of Contents  
 [Setup with Docker (Recommended)](#setup-with-docker-recommended) \
 [Setup harmoni_core without docker](#setup-harmoni_core-without-docker) \
---[TODO](#todo) \
-[Configuration](#configuration) \
---[Audio](#audio) \
---[Video](#video) \
---[Web services](#web-services) 
+[Configuration](#configuration)
 
-# Setup with Docker (Recommended)
 
-Note: To complete these steps you will need to have docker working on your machine. We recommend you follow the steps here: https://docs.docker.com/engine/install/ubuntu/ and verify your install with:
-~~~
+# Get Setup and Running with Docker (Recommended)
+
+*Note: To complete these steps you will need to have docker working on your machine. We recommend you follow the steps here: https://docs.docker.com/engine/install/ubuntu/ and verify your install with:*
+```bash
 sudo docker run hello-world
-~~~
+```
 
 To avoid entering sudo, run the following:
-~~~
+```bash
 sudo usermod -aG docker ${USER}
 su - ${USER}
-~~~
+```
+
+## Steps
 
 1. Clone the repository:
-   ~~~
+   ```bash
    git clone https://github.com/interaction-lab/HARMONI.git
    cd HARMONI
-   ~~~
+   ```
 
 
-   1.5 Pull the containers (optional):
+2. **(optional)** Pull the containers:
 
-   You may either build or pull containers to run harmoni. Pulling containers is generally faster and can be done as:
+    You may either build or pull containers to run harmoni. Pulling containers is generally faster and can be done as:
 
-   ~~~
-   docker pull harmoniteam/harmoni:kinetic-full
-   ~~~
+    ```bash
+    docker pull harmoniteam/harmoni:kinetic-full
+    ```
 
-   If you would like to use all the containers we have provided a script in dockerfiles/pull_images.sh for getting all the current images, which includes both kinetic and noetic. If you run a compose file without pulling, the images will be automatically built.
+    *Note: If you would like to use all the containers we have provided a script in dockerfiles/pull_images.sh for getting all the current images, which includes both kinetic and noetic. If you run a compose file without pulling, the images will be automatically built.*
 
-   For additional information on building or running harmoni containers, see dockerfiles/README.md.
+    For additional information on building or running harmoni containers, see dockerfiles/README.md.
 
-2. Some Harmoni interactions require accounts with cloud services (Such as Amazon Polly). If you do not already have them set up, set up cloud services/keys (optional):
+3. **(optional)** Some Harmoni interactions require accounts with cloud services (Such as Amazon Polly). If you do not already have them set up, set up cloud services/keys:
 
+    ### Setup Amazon Accounts
     (If you are planning to use Lex or Polly) Set up AWS account following these steps: 
 
     Create an Amazon Web Services account. AWS has a 1 year free trial that includes a limited number of Polly usages.
@@ -54,13 +54,14 @@ su - ${USER}
     https://docs.aws.amazon.com/cli/latest/userguide/install-linux.html - Use this link to install the AWS CLI on your PC.
     
     Then, in the terminal,
-    ~~~~
+    ```bash
     $ sudo apt-get install awscli
     $ aws --version
     $ aws configure
     # Enter the IAM user access and secret keys here.
-    ~~~~
+    ```
 
+    ### Setup Google Accounts
     If you are planning on using dialogflow or other google services:
   
     You need to update private-keys.json in ./dockerfiles/config/ with your google credentials.
@@ -83,45 +84,48 @@ su - ${USER}
 
     Set credentials on HARMONI:
 
-    ~~~~
+    ```bash
     $ cd ~/catkin_ws/src/HARMONI/dockerfiles/config/
     $ nano private-keys.json
     # Copy and paste the json content generated in the previous steps.
-    ~~~~
+    ```
 
     Note: Secret keys and configurations are done locally and mounted to images through the Docker-Compose.yml files
 
 
-3. In order to run with window forwarding on linux use:
-   ~~~
+4. **(optional)** In order to run with window forwarding on linux use:
+   ```bash
    xhost +local:
-   ~~~
+   ```
 
    Note: For Windows you will need to set up docker with WSL2
 
 
-4. Use docker compose to launch the complete system **full** (will build if necessary, use --build to force):
-   ~~~
+5. Use docker compose to launch the complete system **full** (will build if necessary, use --build to force):
+   ```bash
    docker-compose -f docker-compose-full.yml up
-   ~~~ 
-   If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.
+   ``` 
+   If the terminal prints: "Hello, rosmaster", you successfully setup the HARMONI full container.  
+   *Note: We provide a bash script for launching multiple containers called run_compose.sh*
 
-5. Open a new terminal. To get into this container, you will need to run the following to mount a terminal into the container:
-   ~~~
+6. Open a new terminal. To get into this container, you will need to run the following to mount a terminal into the container:
+   ```bash
    docker exec -it harmoni_full bash
-   ~~~ 
+   ``` 
+   *Note: if you wish to connect to other containers, simply replace harmoni_full with the other containers name, e.g. harmoni_hardware*  
+
    If this is successful, you will see:
-   ~~~
+   ```bash
    Hello! Welcome to Harmoni
    11:47 AM [develop] ~/harmoni_catkin_ws/src/HARMONI :
    root@harmoni_full# 
-   ~~~ 
+   ``` 
    From this point you may launch `roscore` or any other ros or harmoni command. 
-   You will need to do this for every process you wish to run in the container.
+   *Note: You will need to do this step for every process you wish to run in the container. If multiple terminal processes are required, you will need to connect multiple terminals to the docker instance with the docker exec command above*  
    If the `roscore` run is successful, you will see:
-   ~~~
+   ```bash
    started core service [/rosout]
-   ~~~
+   ```
 
 You are now set up for Harmoni with Docker! Go to Usage to see more about running Harmoni next.
 
@@ -136,11 +140,11 @@ Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
    git clone https://github.com/interaction-lab/HARMONI.git
    cd ..
    ```
+
 2. install dependencies:
    ```bash
    sudo apt-get install ros-$ROS_DISTRO-audio-common
    ```
-
 
 3. Build harmoni core packages:
    ```bash
@@ -154,10 +158,10 @@ Prerequisites: ROS Kinetic, Melodic, or Noetic Installed
 ## TODO
 For now this is a WIP. We recommend installing with python3 from source, like [here](https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html)
 
-We recommend extending the blacklist packages to include:
-~~~
+We recommend extending the blacklist packages to include those shown in the following sample command:
+```bash
 catkin config --init -DCMAKE_BUILD_TYPE=Release --blacklist rqt_rviz rviz_plugin_tutorials librviz_tutorial turtlesim cv_bridge rqt_image_view turtle_actionlib turtle_tf2 turtle_tf rviz rviz_python_tutorial python_orocos_kdl --install
-~~~
+```
 
 We provide the script installation.sh to set up after ROS is installed.
 
@@ -178,6 +182,6 @@ v4l2-ctl --list-devices
 ```
 Then modify your docker-compose file (e.g. `docker-compose-full.yml`) to select the desired video device. If you wanted to use `/dev/video1`, then you would replace the line under `devices:` which says `/dev/video0:/dev/video0` with `/dev/video1:/dev/video`
 
-## Web Services
+## Cloud Services
 
 This has mostly been covered. In general, ensure you have stored your private keys/config/credentials in `~/.aws` or `~/.gcp`. The associated command line tools will usually do this for you.
