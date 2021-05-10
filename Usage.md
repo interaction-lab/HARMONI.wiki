@@ -77,6 +77,11 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
    If it works, exit and following the next steps.
    If it doesn't re-do step 1, and reiterate step 2 until the audio works.
 
+
+3a. Run the following command:
+    ```bash
+    rostest harmoni_pattern speak.test
+    ```
 3. Run the following bash script:
 
     ```bash
