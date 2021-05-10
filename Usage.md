@@ -72,7 +72,7 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
     
 2. Test the audio with the following command:
    ```bash
-   roslaunch harmoni_speaker speaker_service test:=true
+   rostest harmoni_speaker speaker_service
    ```
    If it works, exit and following the next steps.
    If it doesn't re-do step 1, and reiterate step 2 until the audio works.
