@@ -82,6 +82,7 @@ If the terminal prints the following message "Hello! Welcome to Harmoni", you su
     ```bash
     rostest harmoni_pattern speak.test
     ```
+
 3. Run the following bash script:
 
     ```bash
